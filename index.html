@@ -171,6 +171,9 @@ h2 { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: clamp(30px
 .appicon { width: 64px; height: 64px; border-radius: 18px; box-shadow: 0 12px 30px rgba(14,110,110,.45); display: block; margin-bottom: 14px; }
 .btn.teal { background: linear-gradient(135deg, #14B8A6, #0E6E6E); color: #fff; box-shadow: 0 12px 30px rgba(20,184,166,.3); }
 .links-row a.btn.teal { border: 0; min-height: 44px; padding: 0 18px; border-radius: 14px; color: #fff; background: linear-gradient(135deg, #14B8A6, #0E6E6E); }
+.feature.pk .badge.live { background: rgba(52,211,153,.14); color: #6EE7B7; }
+.feature.pk .badge.live::before { background: #34D399; box-shadow: 0 0 0 4px rgba(52,211,153,.2); }
+.links-row a.btn.pkb { border: 0; min-height: 44px; padding: 0 18px; border-radius: 14px; color: #fff; background: linear-gradient(135deg, var(--coral), var(--grape)); box-shadow: 0 12px 30px rgba(255,107,139,.3); }
 .links-row { align-items: center; gap: 8px; }
 .links-row a { padding: 0 13px; font-size: 14px; gap: 7px; white-space: nowrap; }
 .bkshots { position: relative; height: 540px; }
@@ -301,10 +304,10 @@ body.tr img[data-lang="tr"], body.en img[data-lang="en"] { display: block; }
         <button class="dd-btn" aria-haspopup="true" aria-expanded="false">
           <span data-lang="tr">Projeler</span><span data-lang="en">Projects</span> <span class="caret">▾</span></button>
         <div class="dd-menu" role="menu">
+          <a role="menuitem" href="patikarnem/"><img src="assets/pati-icon.svg" alt=""><span><b>Pati Karnem</b>
+            <small><span data-lang="tr">Evcil dost sağlık karnesi · Google Play’de</span><span data-lang="en">Pet health card · On Google Play</span></small></span></a>
           <a role="menuitem" href="benimkredim/"><img src="assets/bk-icon.png" alt=""><span><b>Benim Kredim</b>
             <small><span data-lang="tr">Kredi taksit takibi · Google Play’de</span><span data-lang="en">Loan installment tracker · On Google Play</span></small></span></a>
-          <a role="menuitem" href="patikarnem/"><img src="assets/pati-icon.svg" alt=""><span><b>Pati Karnem</b>
-            <small><span data-lang="tr">Evcil dost sağlık karnesi · Yakında</span><span data-lang="en">Pet health card · Coming soon</span></small></span></a>
           <a role="menuitem" href="daymosaic/"><img src="assets/dm-icon.png" alt=""><span><b>DayMosaic</b>
             <small><span data-lang="tr">Tek satır günlük · Google Play’de</span><span data-lang="en">One-line journal · On Google Play</span></small></span></a>
           <a role="menuitem" href="tintalchemist/"><img src="assets/ta-icon.png" alt=""><span><b>Tint Alchemist</b>
@@ -337,8 +340,46 @@ body.tr img[data-lang="tr"], body.en img[data-lang="en"] { display: block; }
     </div>
   </div>
 
+  <!-- Öne çıkan: Pati Karnem -->
+  <section id="pati-karnem">
+    <div class="wrap">
+      <div class="feature pk reveal">
+        <div>
+          <img class="appicon" src="assets/pati-icon.svg" alt="" style="box-shadow:0 12px 30px rgba(255,94,138,.4)">
+          <span class="badge live"><span data-lang="tr">Google Play’de yayında</span><span data-lang="en">Live on Google Play</span></span>
+          <h3><span class="paw">Pati Karnem</span> 🐾</h3>
+          <p class="tag">
+            <span data-lang="tr">Dostunuzun dijital sağlık karnesi. Aşılar, ilaçlar, veteriner ziyaretleri ve daha fazlası; hiçbir tarihi kaçırmayın.</span>
+            <span data-lang="en">Your pet’s digital health card. Vaccines, medications, vet visits and more; never miss a date.</span>
+          </p>
+          <ul class="perks">
+            <li><i style="background:rgba(76,141,255,.18)">💉</i><span><span data-lang="tr">Aşı ve ilaç takibi, zamanında hatırlatma</span><span data-lang="en">Vaccine &amp; medication tracking with reminders</span></span></li>
+            <li><i style="background:rgba(255,107,139,.18)">📄</i><span><span data-lang="tr">Tek dokunuşla sağlık karnesi (PDF)</span><span data-lang="en">One-tap health card (PDF)</span></span></li>
+            <li><i style="background:rgba(20,184,166,.18)">🗺️</i><span><span data-lang="tr">Yakındaki veterinerler haritada</span><span data-lang="en">Nearby vets on the map</span></span></li>
+            <li><i style="background:rgba(255,182,39,.18)">⚖️</i><span><span data-lang="tr">Kilo grafiği ve harcama takibi</span><span data-lang="en">Weight chart &amp; spending tracker</span></span></li>
+            <li><i style="background:rgba(139,92,246,.18)">🖼️</i><span><span data-lang="tr">Her dosta özel fotoğraf galerisi</span><span data-lang="en">A photo gallery for every pet</span></span></li>
+            <li><i style="background:rgba(255,255,255,.08)">☁️</i><span><span data-lang="tr">Hesabınızla her cihazdan erişim</span><span data-lang="en">Access from any device with your account</span></span></li>
+          </ul>
+          <div class="links-row">
+            <a class="btn pkb" href="https://play.google.com/store/apps/details?id=com.flyscripts.patikarnem" target="_blank" rel="noopener">
+              ▶ <span data-lang="tr">Google Play’de aç</span><span data-lang="en">Open on Google Play</span></a>
+            <a href="patikarnem/gizlilik.html"><span class="i">🔒</span><span data-lang="tr">Gizlilik Politikası</span><span data-lang="en">Privacy Policy</span></a>
+            <a href="patikarnem/hesap-silme.html"><span class="i">🗑️</span><span data-lang="tr">Hesap ve veri silme</span><span data-lang="en">Account &amp; data deletion</span></a>
+            <a href="patikarnem/"><span class="i">📖</span><span data-lang="tr">Uygulama sayfası</span><span data-lang="en">App page</span></a>
+          </div>
+        </div>
+        <div class="shots" aria-hidden="true">
+          <div class="card-pdf"><img src="assets/pati-karne.jpg" alt=""></div>
+          <div class="phone"><div class="notch"></div><div class="screen"><img src="assets/pati-home.jpg?v=2" alt="" style="padding-top:26px;background:#16111F"></div></div>
+          <div class="chip c1">💊 <span data-lang="tr">Vitamin · Bugün</span><span data-lang="en">Vitamin · Today</span></div>
+          <div class="chip c2">✅ <span data-lang="tr">Kaydedildi!</span><span data-lang="en">Saved!</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- BenimKredim: Google Play'de yayında -->
-  <section id="benim-kredim">
+  <section id="benim-kredim" style="padding-top:0">
     <div class="wrap">
       <div class="feature bk reveal">
         <div>
@@ -405,42 +446,6 @@ body.tr img[data-lang="tr"], body.en img[data-lang="en"] { display: block; }
             <img data-lang="tr" src="assets/bk-tr-01.jpg" alt=""><img data-lang="en" src="assets/bk-en-01.jpg" alt=""></div></div>
           <div class="chip c3">🔔 <span data-lang="tr">Yaklaşan taksit · 3 gün</span><span data-lang="en">Upcoming installment · 3 days</span></div>
           <div class="chip c4">📊 <span data-lang="tr">Raporlar</span><span data-lang="en">Reports</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Öne çıkan: Pati Karnem -->
-  <section id="pati-karnem" style="padding-top:0">
-    <div class="wrap">
-      <div class="feature reveal">
-        <div>
-          <img class="appicon" src="assets/pati-icon.svg" alt="" style="box-shadow:0 12px 30px rgba(255,94,138,.4)">
-          <span class="badge"><span data-lang="tr">Yakında Google Play’de</span><span data-lang="en">Coming soon to Google Play</span></span>
-          <h3><span class="paw">Pati Karnem</span> 🐾</h3>
-          <p class="tag">
-            <span data-lang="tr">Dostunuzun dijital sağlık karnesi. Aşılar, ilaçlar, veteriner ziyaretleri ve daha fazlası; hiçbir tarihi kaçırmayın.</span>
-            <span data-lang="en">Your pet’s digital health card. Vaccines, medications, vet visits and more; never miss a date.</span>
-          </p>
-          <ul class="perks">
-            <li><i style="background:rgba(76,141,255,.18)">💉</i><span><span data-lang="tr">Aşı ve ilaç takibi, zamanında hatırlatma</span><span data-lang="en">Vaccine &amp; medication tracking with reminders</span></span></li>
-            <li><i style="background:rgba(255,107,139,.18)">📄</i><span><span data-lang="tr">Tek dokunuşla sağlık karnesi (PDF)</span><span data-lang="en">One-tap health card (PDF)</span></span></li>
-            <li><i style="background:rgba(20,184,166,.18)">🗺️</i><span><span data-lang="tr">Yakındaki veterinerler haritada</span><span data-lang="en">Nearby vets on the map</span></span></li>
-            <li><i style="background:rgba(255,182,39,.18)">⚖️</i><span><span data-lang="tr">Kilo grafiği ve harcama takibi</span><span data-lang="en">Weight chart &amp; spending tracker</span></span></li>
-            <li><i style="background:rgba(139,92,246,.18)">🖼️</i><span><span data-lang="tr">Her dosta özel fotoğraf galerisi</span><span data-lang="en">A photo gallery for every pet</span></span></li>
-            <li><i style="background:rgba(255,255,255,.08)">☁️</i><span><span data-lang="tr">Hesabınızla her cihazdan erişim</span><span data-lang="en">Access from any device with your account</span></span></li>
-          </ul>
-          <div class="links-row">
-            <a href="patikarnem/gizlilik.html"><span class="i">🔒</span><span data-lang="tr">Gizlilik Politikası</span><span data-lang="en">Privacy Policy</span></a>
-            <a href="patikarnem/hesap-silme.html"><span class="i">🗑️</span><span data-lang="tr">Hesap ve veri silme</span><span data-lang="en">Account &amp; data deletion</span></a>
-            <a href="patikarnem/"><span class="i">📖</span><span data-lang="tr">Uygulama sayfası</span><span data-lang="en">App page</span></a>
-          </div>
-        </div>
-        <div class="shots" aria-hidden="true">
-          <div class="card-pdf"><img src="assets/pati-karne.jpg" alt=""></div>
-          <div class="phone"><div class="notch"></div><div class="screen"><img src="assets/pati-home.jpg?v=2" alt="" style="padding-top:26px;background:#16111F"></div></div>
-          <div class="chip c1">💊 <span data-lang="tr">Vitamin · Bugün</span><span data-lang="en">Vitamin · Today</span></div>
-          <div class="chip c2">✅ <span data-lang="tr">Kaydedildi!</span><span data-lang="en">Saved!</span></div>
         </div>
       </div>
     </div>
@@ -551,16 +556,16 @@ body.tr img[data-lang="tr"], body.en img[data-lang="en"] { display: block; }
       </div>
       <div class="grid">
         <div class="proj reveal">
+          <div class="ico" style="background:linear-gradient(135deg,#FF9A8B,#FF5E8A)">🐾</div>
+          <h4>Pati Karnem</h4>
+          <p><span data-lang="tr">Evcil dostlarınız için aşı, ilaç, veteriner ve harcama takibi. Google Play’de yayında.</span><span data-lang="en">Vaccine, medication, vet and spending tracker for your pets. Live on Google Play.</span></p>
+          <a class="more grad" href="#pati-karnem"><span data-lang="tr">İncele →</span><span data-lang="en">Explore →</span></a>
+        </div>
+        <div class="proj reveal">
           <img class="ico" src="assets/bk-icon.png" alt="" style="padding:0;object-fit:cover">
           <h4>Benim Kredim</h4>
           <p><span data-lang="tr">Kredi borçlarınızın taksitlerini kendi kayıtlarınızla takip edin. Google Play’de yayında.</span><span data-lang="en">Track your loan installments with your own records. Live on Google Play.</span></p>
           <a class="more grad" href="#benim-kredim"><span data-lang="tr">İncele →</span><span data-lang="en">Explore →</span></a>
-        </div>
-        <div class="proj reveal">
-          <div class="ico" style="background:linear-gradient(135deg,#FF9A8B,#FF5E8A)">🐾</div>
-          <h4>Pati Karnem</h4>
-          <p><span data-lang="tr">Evcil dostlarınız için aşı, ilaç, veteriner ve harcama takibi.</span><span data-lang="en">Vaccine, medication, vet and spending tracker for your pets.</span></p>
-          <a class="more grad" href="#pati-karnem"><span data-lang="tr">İncele →</span><span data-lang="en">Explore →</span></a>
         </div>
         <div class="proj reveal">
           <img class="ico" src="assets/dm-icon.png" alt="" style="padding:0;object-fit:cover">
