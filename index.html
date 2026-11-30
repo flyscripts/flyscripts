@@ -138,11 +138,13 @@ body.tr img[data-lang="tr"], body.en img[data-lang="en"] { display: block; }
 @keyframes bob { 50% { transform: translateY(-12px); } }
 
 /* ============ KAHRAMAN ============ */
-.hero { position: relative; padding: 168px 0 40px; overflow-x: clip; }
+/* İlk ekran: içerik ortada, kayan şerit ekranın altında */
+.hero { position: relative; overflow-x: clip; display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+.hero-grid { flex: 1; width: 100%; padding-top: 104px; }
 .hero-grid { display: grid; grid-template-columns: 1.02fr 1fr; gap: 40px; align-items: center; }
 .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 600; color: var(--soft); letter-spacing: .2px; }
 .eyebrow::before { content: ""; width: 28px; height: 1px; background: linear-gradient(90deg, transparent, var(--soft)); }
-h1 { font-family: var(--display); font-weight: 700; font-size: clamp(50px, 7.2vw, 100px); line-height: .96; letter-spacing: -.032em; margin: 22px 0 0; }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(50px, min(7.2vw, 10.6vh), 100px); line-height: .96; letter-spacing: -.032em; margin: 22px 0 0; }
 h1 .grad { font-weight: 800; }
 .lead { max-width: 500px; margin: 28px 0 38px; color: var(--soft); font-size: clamp(17px, 1.6vw, 19px); line-height: 1.6; }
 .cta { display: flex; gap: 12px; flex-wrap: wrap; }
@@ -152,20 +154,20 @@ h1 .grad { font-weight: 800; }
 .proof .stack img + img { margin-left: -9px; }
 .proof b { color: var(--ink); font-weight: 700; }
 
-.fan { position: relative; height: 640px; perspective: 1600px; }
+.fan { --pw: clamp(160px, calc((100vh - 350px) / 2.17), 214px); position: relative; height: clamp(440px, calc(100vh - 290px), 620px); perspective: 1600px; }
 .fan::before { content: ""; position: absolute; inset: 8% 4%; border-radius: 50%; background: radial-gradient(closest-side, rgba(122,91,234,.38), rgba(91,196,245,.12) 55%, transparent); filter: blur(20px); }
 .fan-in { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .6s var(--ease); }
 .slot { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) translate(var(--x), var(--y)) rotate(var(--r)); }
-.slot .ph { --w: 214px; animation: bob 7s ease-in-out infinite; }
-.slot:nth-child(1) { --x: -205px; --y: 52px; --r: -11deg; z-index: 1; }
-.slot:nth-child(2) { --x: -70px; --y: -4px; --r: -3.5deg; z-index: 4; }
-.slot:nth-child(3) { --x: 70px; --y: 10px; --r: 3.5deg; z-index: 3; }
-.slot:nth-child(4) { --x: 205px; --y: 58px; --r: 11deg; z-index: 1; }
+.slot .ph { --w: var(--pw); animation: bob 7s ease-in-out infinite; }
+.slot:nth-child(1) { --x: calc(var(--pw) * -.8); --y: calc(var(--pw) * .24); --r: -11deg; z-index: 1; }
+.slot:nth-child(2) { --x: calc(var(--pw) * -.31); --y: -4px; --r: -3.5deg; z-index: 4; }
+.slot:nth-child(3) { --x: calc(var(--pw) * .31); --y: 10px; --r: 3.5deg; z-index: 3; }
+.slot:nth-child(4) { --x: calc(var(--pw) * .8); --y: calc(var(--pw) * .27); --r: 11deg; z-index: 1; }
 .slot:nth-child(1) .ph { animation-delay: -1.5s; } .slot:nth-child(3) .ph { animation-delay: -3s; } .slot:nth-child(4) .ph { animation-delay: -4.5s; }
 .slot:nth-child(1) .ph, .slot:nth-child(4) .ph { filter: brightness(.78); }
 
 /* Kayan şerit */
-.marquee { position: relative; margin-top: 70px; border-block: 1px solid var(--line); padding: 22px 0; overflow: hidden;
+.marquee { position: relative; flex: none; margin-top: 20px; border-block: 1px solid var(--line); padding: 22px 0; overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
 .track { width: max-content; animation: slide 55s linear infinite; }
 body.tr .track[data-lang="tr"], body.en .track[data-lang="en"] { display: flex; }
@@ -321,9 +323,11 @@ footer { border-top: 1px solid var(--line); padding-top: 70px; overflow: hidden;
 /* ============ DUYARLI ============ */
 @media (max-width: 1080px) {
   .hero-grid { grid-template-columns: 1fr; }
-  .hero { padding-top: 140px; text-align: center; }
+  .hero { min-height: 0; padding-top: 140px; text-align: center; }
+  .hero-grid { padding-top: 0; }
+  .marquee { margin-top: 60px; }
   .lead { margin-inline: auto; } .cta, .proof { justify-content: center; }
-  .fan { height: 560px; margin-top: 10px; }
+  .fan { --pw: 214px; height: 560px; margin-top: 10px; }
 }
 @media (max-width: 920px) {
   .links > a { display: none; }
@@ -356,7 +360,7 @@ footer { border-top: 1px solid var(--line); padding-top: 70px; overflow: hidden;
   .hero { padding-top: 120px; }
   .btn { height: 50px; padding: 0 20px; }
   .fan { height: 440px; }
-  .slot .ph { --w: 150px; }
+  .fan { --pw: 150px; }
   .slot:nth-child(1) { --x: -112px; --y: 40px; } .slot:nth-child(2) { --x: -40px; } .slot:nth-child(3) { --x: 40px; } .slot:nth-child(4) { --x: 112px; --y: 44px; }
   .proof { flex-direction: column; gap: 10px; margin-top: 34px; }
   .eyebrow::before { display: none; }
@@ -905,5 +909,7 @@ footer { border-top: 1px solid var(--line); padding-top: 70px; overflow: hidden;
   });
 })();
 </script>
+<!-- Ziyaret sayacı (GoatCounter): çerez kullanmaz, kişisel veri toplamaz; sayılar yalnızca panelde görünür. -->
+<script data-goatcounter="https://flyscripts.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
