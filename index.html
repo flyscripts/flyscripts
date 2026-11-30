@@ -4,305 +4,423 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="index, follow">
+<meta name="theme-color" content="#07060B">
 <link rel="canonical" href="https://www.flyscripts.com/">
 <title>flyscripts app studios</title>
-<meta name="description" content="flyscripts app studios — gündelik hayatı kolaylaştıran, özenle tasarlanmış mobil uygulamalar. Uygulamalarımız: Benim Kredim, Pati Karnem ve DayMosaic.">
+<meta name="description" content="flyscripts app studios — gündelik hayatı kolaylaştıran, özenle tasarlanmış mobil uygulamalar. Uygulamalarımız: Pati Karnem, Benim Kredim, DayMosaic ve Tint Alchemist.">
 <meta property="og:title" content="flyscripts app studios">
 <meta property="og:description" content="Gündelik hayatı kolaylaştıran, özenle tasarlanmış mobil uygulamalar.">
 <link rel="icon" href="assets/flyscripts-mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Yazı tipleri: Nunito ve Baloo 2 (SIL OFL), kendi sunucumuzdan. */
-@font-face { font-family: "Nunito"; src: url("patikarnem/fonts/Nunito.ttf") format("truetype"); font-weight: 200 1000; font-display: swap; }
+/* Yazı tipleri (SIL OFL), kendi sunucumuzdan: Bricolage Grotesque (başlıklar), Manrope (metin), Baloo 2 (logo). */
+@font-face { font-family: "Bricolage"; src: url("assets/fonts/Bricolage-latin-ext.woff2") format("woff2"); font-weight: 200 800; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Bricolage"; src: url("assets/fonts/Bricolage-latin.woff2") format("woff2"); font-weight: 200 800; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Manrope"; src: url("assets/fonts/Manrope-latin-ext.woff2") format("woff2"); font-weight: 200 800; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Manrope"; src: url("assets/fonts/Manrope-latin.woff2") format("woff2"); font-weight: 200 800; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Baloo 2"; src: url("patikarnem/fonts/Baloo2.ttf") format("truetype"); font-weight: 400 800; font-display: swap; }
-@font-face { font-family: "Fraunces"; src: url("daymosaic/fonts/Fraunces.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
 
 :root {
-  --bg: #08060F; --bg2: #110D1D; --card: rgba(255,255,255,.045); --line: rgba(255,255,255,.09);
-  --ink: #F4F0FF; --soft: #A79FC0;
+  --bg: #07060B; --bg2: #0D0C13; --surface: rgba(255,255,255,.028); --line: rgba(255,255,255,.075); --line2: rgba(255,255,255,.13);
+  --ink: #F6F4FB; --soft: #A19DB2; --dim: #6B6780;
   --violet: #A12BD6; --indigo: #7A5BEA; --cyan: #5BC4F5;
-  --coral: #FF6B8B; --grape: #8B5CF6; --mint: #14B8A6; --sun: #FFB627;
-  --brand: linear-gradient(90deg, var(--violet), var(--indigo) 50%, var(--cyan));
+  --brand: linear-gradient(95deg, #B44BE8, var(--indigo) 48%, var(--cyan));
+  --display: "Bricolage", "Manrope", system-ui, sans-serif;
+  --ease: cubic-bezier(.2,.8,.2,1);
 }
+.pk { --a1: #FF7E99; --a2: #A56BFF; --sb: #16111F; }
+.bk { --a1: #34DCC6; --a2: #0F9C8F; --sb: #000; }
+.dm { --a1: #A898FF; --a2: #F48DB4; --sb: #0E0F22; }
+.ta { --a1: #F5C462; --a2: #EC7350; --sb: #0E1A22; }
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+[id] { scroll-margin-top: 100px; }
 body {
   margin: 0; background: var(--bg); color: var(--ink);
-  font-family: "Nunito", system-ui, sans-serif; font-weight: 600; line-height: 1.6;
-  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  font-family: "Manrope", system-ui, sans-serif; font-weight: 500; font-size: 16px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: hidden;
 }
+::selection { background: rgba(122,91,234,.45); }
 a { color: inherit; }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+img { max-width: 100%; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.ic { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.grad { background: var(--brand); -webkit-background-clip: text; background-clip: text; color: transparent;
+  padding: 0 .06em .12em 0; margin-right: -.06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
-/* Arka planda yavaşça süzülen renk bulutları */
-.aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.aurora span { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .45; animation: drift 22s ease-in-out infinite alternate; }
-.aurora span:nth-child(1) { width: 520px; height: 520px; background: var(--violet); top: -160px; left: -120px; }
-.aurora span:nth-child(2) { width: 460px; height: 460px; background: var(--cyan); top: 30%; right: -160px; animation-delay: -7s; opacity: .3; }
-.aurora span:nth-child(3) { width: 420px; height: 420px; background: var(--coral); bottom: -180px; left: 25%; animation-delay: -13s; opacity: .22; }
-@keyframes drift { to { transform: translate(60px, 40px) scale(1.12); } }
+/* Zemin: ince film greni + tepede tek bir ışık */
+.noise { position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: .05; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.halo { position: absolute; left: 50%; top: -420px; width: 1400px; height: 900px; translate: -50% 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(122,91,234,.28), rgba(161,43,214,.10) 45%, transparent 75%); }
+.gridlines { position: absolute; inset: 0 0 auto 0; height: 980px; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 72px 72px; background-position: center top;
+  -webkit-mask-image: radial-gradient(60% 70% at 50% 0%, #000 20%, transparent 80%); mask-image: radial-gradient(60% 70% at 50% 0%, #000 20%, transparent 80%); }
 
-/* Üst çubuk */
-header { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px); background: rgba(8,6,15,.6); border-bottom: 1px solid var(--line); }
-.nav { display: flex; align-items: center; gap: 18px; height: 78px; }
-.logo { display: flex; align-items: center; gap: 14px; text-decoration: none; }
-.logo img { height: 34px; }
-.logo b { font-family: "Baloo 2", sans-serif; font-weight: 700; font-size: 29px; letter-spacing: .2px; line-height: 1; }
-/* Açılış logosundaki gibi: "app studios" adın altında, ortalı */
+/* Kaydırma çubuğu */
+.progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 60; background: var(--brand); transform-origin: 0 50%; transform: scaleX(0); }
+
+/* Üst çubuk: yüzen hap */
+.top { position: fixed; top: 14px; left: 0; right: 0; z-index: 50; padding: 0 16px; }
+.bar {
+  max-width: 1152px; margin: 0 auto; height: 64px; display: flex; align-items: center; gap: 24px; padding: 0 10px 0 18px;
+  border-radius: 20px; border: 1px solid transparent; transition: background .35s, border-color .35s, box-shadow .35s;
+}
+.top.scrolled .bar { background: rgba(13,12,19,.72); border-color: var(--line); box-shadow: 0 20px 50px -20px rgba(0,0,0,.7);
+  backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); }
+.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.logo img { height: 28px; }
 .logo .wm { display: flex; flex-direction: column; align-items: center; line-height: 1; }
-.logo small { color: var(--soft); font-weight: 800; font-size: 13px; letter-spacing: .4px; margin-top: 2px; }
-.nav nav { margin-left: auto; display: flex; gap: 22px; align-items: center; }
-.nav nav a { text-decoration: none; color: var(--soft); font-weight: 800; font-size: 15px; transition: color .2s; }
-.nav nav a:hover { color: var(--ink); }
-/* Projeler açılır menüsü: fareyle üstüne gelince ya da dokununca açılır */
+.logo b { font-family: "Baloo 2", sans-serif; font-weight: 700; font-size: 25px; letter-spacing: .2px; }
+.logo small { color: var(--soft); font-family: "Baloo 2", sans-serif; font-weight: 600; font-size: 11.5px; letter-spacing: .5px; margin-top: 1px; }
+.links { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+.links > a, .dd-btn { display: inline-flex; align-items: center; gap: 4px; height: 38px; padding: 0 14px; border-radius: 11px; text-decoration: none;
+  font: inherit; font-weight: 600; font-size: 14.5px; color: var(--soft); background: none; border: 0; cursor: pointer; transition: color .2s, background .2s; }
+.links > a:hover, .dd-btn:hover, .dd.open .dd-btn { color: var(--ink); background: rgba(255,255,255,.05); }
 .dd { position: relative; }
-.dd-btn { font: inherit; font-weight: 800; font-size: 15px; line-height: 1.6; color: var(--soft); background: none; border: 0; cursor: pointer; padding: 0; }
-.dd-btn:hover, .dd.open .dd-btn { color: var(--ink); }
-.dd .caret { display: inline-block; font-size: 11px; transition: transform .2s; }
+.dd .caret { width: 14px; height: 14px; transition: transform .25s; }
+.dd .gridic { display: none; width: 18px; height: 18px; }
 .dd.open .caret { transform: rotate(180deg); }
 .dd-menu {
-  position: absolute; top: calc(100% + 10px); right: -12px; width: 320px; padding: 8px; border-radius: 20px;
-  background: rgba(17,13,29,.97); border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0,0,0,.5);
-  opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .18s, transform .18s, visibility .18s;
+  position: absolute; top: calc(100% + 12px); left: 50%; width: 340px; padding: 8px; border-radius: 20px; translate: -50% 0;
+  background: rgba(16,15,23,.96); border: 1px solid var(--line2); box-shadow: 0 30px 70px rgba(0,0,0,.6);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  opacity: 0; visibility: hidden; transform: translateY(-6px) scale(.98); transform-origin: top center; transition: opacity .2s, transform .2s, visibility .2s;
 }
-.dd-menu::before { content: ""; position: absolute; top: -12px; left: 0; right: 0; height: 12px; }
+.dd-menu::before { content: ""; position: absolute; top: -14px; left: 0; right: 0; height: 14px; }
 .dd.open .dd-menu { opacity: 1; visibility: visible; transform: none; }
 @media (hover: hover) { .dd:hover .dd-menu { opacity: 1; visibility: visible; transform: none; } .dd:hover .caret { transform: rotate(180deg); } }
-.dd-menu a { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 14px; text-decoration: none; color: var(--ink) !important; }
-.dd-menu a:hover { background: rgba(255,255,255,.06); }
-.dd-menu img { width: 40px; height: 40px; border-radius: 12px; flex: none; }
-.dd-menu b { display: block; font-size: 15px; line-height: 1.2; }
-.dd-menu small { display: block; color: var(--soft); font-size: 12.5px; font-weight: 700; }
-.dd-menu a.all { justify-content: center; color: var(--soft) !important; font-size: 14px; font-weight: 800; border-top: 1px solid var(--line); border-radius: 0 0 14px 14px; margin-top: 4px; }
-.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 12px; padding: 3px; gap: 2px; }
-.lang button { font: inherit; font-size: 13px; font-weight: 900; border: 0; border-radius: 9px; padding: 5px 10px; cursor: pointer; background: transparent; color: var(--soft); }
-.lang button.on { background: var(--brand); color: #fff; }
+.dd-menu a { display: flex; align-items: center; gap: 13px; padding: 10px; border-radius: 13px; text-decoration: none; }
+.dd-menu a:hover { background: rgba(255,255,255,.05); }
+.dd-menu img { width: 42px; height: 42px; border-radius: 12px; flex: none; }
+.dd-menu b { display: block; font-weight: 700; font-size: 14.5px; line-height: 1.25; }
+.dd-menu small { display: block; color: var(--soft); font-size: 12.5px; }
+.lang { display: inline-flex; border: 1px solid var(--line2); border-radius: 12px; padding: 3px; gap: 2px; margin-left: 6px; }
+.lang button { font: inherit; font-size: 12.5px; font-weight: 700; border: 0; border-radius: 9px; padding: 5px 10px; cursor: pointer; background: transparent; color: var(--soft); transition: color .2s, background .2s; }
+.lang button.on { background: var(--ink); color: #0B0A10; }
 
-/* Kahraman bölüm */
-.hero { padding: 96px 0 72px; text-align: center; }
-.hero .mark { width: 120px; animation: floaty 6s ease-in-out infinite; filter: drop-shadow(0 18px 40px rgba(122,91,234,.45)); }
-@keyframes floaty { 50% { transform: translateY(-10px); } }
-.eyebrow { display: inline-block; margin: 26px 0 14px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--soft); font-size: 14px; font-weight: 800; }
-h1 { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: clamp(40px, 7vw, 76px); line-height: 1.02; margin: 0 auto; max-width: 900px; letter-spacing: -.5px; }
-.grad {
-  background: var(--brand); -webkit-background-clip: text; background-clip: text; color: transparent;
-  /* Renk, yazının kutusuna boyanır; y, g, ç gibi harflerin kuyruğu kesilmesin diye alttan/sağdan pay. */
-  padding: 0 .06em .14em 0; margin-right: -.06em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
-}
-.lead { max-width: 640px; margin: 22px auto 34px; color: var(--soft); font-size: clamp(17px, 2.2vw, 20px); }
-.cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-.btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 900; padding: 14px 22px; border-radius: 16px; transition: transform .2s, box-shadow .2s; }
-.btn.primary { background: var(--brand); color: #fff; box-shadow: 0 12px 30px rgba(122,91,234,.35); }
-.btn.ghost { border: 1px solid var(--line); background: var(--card); }
+/* Düğmeler */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 52px; padding: 0 24px; border-radius: 15px; text-decoration: none;
+  font-weight: 700; font-size: 15.5px; letter-spacing: -.1px; border: 0; cursor: pointer; font-family: inherit;
+  transition: transform .25s var(--ease), box-shadow .25s, background .25s, border-color .25s; }
+.btn .ic { width: 18px; height: 18px; transition: transform .25s var(--ease); }
 .btn:hover { transform: translateY(-2px); }
+.btn:hover .arrow { transform: translateX(3px); }
+.btn.light { background: var(--ink); color: #0B0A10; box-shadow: 0 18px 40px -12px rgba(255,255,255,.25); }
+.btn.line { color: var(--ink); background: rgba(255,255,255,.035); box-shadow: inset 0 0 0 1px var(--line2); }
+.btn.line:hover { background: rgba(255,255,255,.07); }
+.btn.app { color: #0B0A10; background: linear-gradient(135deg, var(--a1), color-mix(in srgb, var(--a1) 60%, var(--a2)));
+  box-shadow: 0 18px 40px -14px color-mix(in srgb, var(--a1) 70%, transparent); }
+.btn.app .play { fill: currentColor; stroke: none; width: 15px; height: 15px; }
+.textlink { display: inline-flex; align-items: center; gap: 8px; height: 52px; padding: 0 6px; text-decoration: none; font-weight: 700; font-size: 15px; color: var(--ink); }
+.textlink .ic { width: 17px; height: 17px; color: var(--a1, var(--cyan)); transition: transform .25s var(--ease); }
+.textlink:hover .ic { transform: translateX(4px); }
 
-section { padding: 72px 0; }
-.kicker { color: var(--cyan); font-weight: 900; letter-spacing: 1.6px; text-transform: uppercase; font-size: 13px; }
-h2 { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: clamp(30px, 4.5vw, 46px); line-height: 1.1; margin: 8px 0 14px; }
-.sub { color: var(--soft); max-width: 620px; margin: 0 0 34px; }
-
-/* Öne çıkan proje: Pati Karnem */
-.feature {
-  position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center;
-  padding: 44px; border-radius: 36px; overflow: hidden;
-  background: radial-gradient(120% 140% at 0% 0%, rgba(255,107,139,.22), transparent 55%),
-              radial-gradient(120% 140% at 100% 100%, rgba(139,92,246,.25), transparent 55%), var(--bg2);
-  border: 1px solid var(--line);
-}
-.feature .badge { display: inline-flex; align-items: center; gap: 8px; font-weight: 900; font-size: 13px; padding: 6px 12px; border-radius: 999px; background: rgba(20,184,166,.15); color: #5EEAD4; }
-.feature .badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #2DD4BF; box-shadow: 0 0 0 4px rgba(45,212,191,.2); }
-.feature h3 { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: clamp(34px, 5vw, 52px); line-height: 1; margin: 14px 0 6px; }
-.feature h3 .paw { background: linear-gradient(90deg, var(--coral), var(--grape)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.feature .tag { color: var(--soft); font-size: 18px; margin: 0 0 22px; }
-.perks { list-style: none; padding: 0; margin: 0 0 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; }
-.perks li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; }
-.perks i { flex: none; width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; font-style: normal; font-size: 16px; }
-/* Gizlilik / hesap silme: belirgin, dokunulabilir haplar */
-.links-row { display: flex; gap: 10px; flex-wrap: wrap; }
-.links-row a {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 14px;
-  text-decoration: none; font-weight: 800; font-size: 14.5px; color: var(--ink);
-  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); transition: background .2s, border-color .2s;
-}
-.links-row a:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.3); }
-.links-row a .i { font-size: 16px; }
-
-/* Telefon ve karne görselleri */
-.shots { position: relative; height: 520px; }
-.phone {
-  position: absolute; right: 8%; top: 0; width: 260px; height: 520px; border-radius: 42px; padding: 12px;
-  background: linear-gradient(160deg, #2a2240, #120e1c); box-shadow: 0 40px 80px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.08);
-  animation: floaty 7s ease-in-out infinite;
-}
-.phone .screen { width: 100%; height: 100%; border-radius: 32px; overflow: hidden; background: #16111F; position: relative; }
-.phone .screen img { width: 100%; display: block; }
-/* Uygulamanın alt menüsünün küçük benzeri (kodla çizilir) */
-.phone .tabbar {
-  position: absolute; left: 10px; right: 10px; bottom: 14px; height: 52px; border-radius: 22px;
-  background: #231B30; border: 1px solid rgba(255,255,255,.08); display: flex; align-items: center; justify-content: space-around; padding: 0 10px;
-}
-.phone .tabbar i { width: 22px; height: 22px; border-radius: 8px; background: rgba(255,255,255,.14); }
-.phone .tabbar i.on { width: 38px; background: linear-gradient(135deg, #FF9A8B, #FF5E8A); }
-.phone .tabbar .plus {
-  width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 30px; font-weight: 700; line-height: 1;
-  background: linear-gradient(135deg, #FF9A8B, #FF5E8A); box-shadow: 0 0 0 3px #231B30, 0 0 0 5px #7A5BEA;
-}
-.phone .notch { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 80px; height: 20px; border-radius: 12px; background: #000; z-index: 2; }
-.card-pdf {
-  position: absolute; left: 0; bottom: 10px; width: 230px; border-radius: 16px; overflow: hidden; transform: rotate(-7deg);
-  box-shadow: 0 30px 60px rgba(0,0,0,.5); border: 6px solid #fff; animation: floaty 8s ease-in-out infinite; animation-delay: -3s;
-}
-.card-pdf img { width: 100%; display: block; }
-.chip {
-  position: absolute; z-index: 3; display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 16px;
-  background: rgba(255,255,255,.95); color: #2B2040; font-weight: 900; font-size: 14px; box-shadow: 0 16px 34px rgba(0,0,0,.35);
-  animation: floaty 6s ease-in-out infinite;
-}
-.chip.c1 { top: 250px; left: 2%; animation-delay: -2s; }
-.chip.c2 { bottom: 70px; right: -6px; animation-delay: -4s; }
-
-/* BenimKredim tanıtımı (uygulamanın kendi camgöbeği teması) */
-.feature.bk {
-  background: radial-gradient(120% 140% at 100% 0%, rgba(20,184,166,.24), transparent 55%),
-              radial-gradient(120% 140% at 0% 100%, rgba(14,110,110,.30), transparent 55%), var(--bg2);
-}
-.feature.bk .badge.live { background: rgba(52,211,153,.14); color: #6EE7B7; }
-.feature.bk .badge.live::before { background: #34D399; box-shadow: 0 0 0 4px rgba(52,211,153,.2); }
-.feature.bk h3 .bkname { background: linear-gradient(90deg, #2DD4BF, #0E9F9A); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .1em; }
-.appicon { width: 64px; height: 64px; border-radius: 18px; box-shadow: 0 12px 30px rgba(14,110,110,.45); display: block; margin-bottom: 14px; }
-.btn.teal { background: linear-gradient(135deg, #14B8A6, #0E6E6E); color: #fff; box-shadow: 0 12px 30px rgba(20,184,166,.3); }
-.links-row a.btn.teal { border: 0; min-height: 44px; padding: 0 18px; border-radius: 14px; color: #fff; background: linear-gradient(135deg, #14B8A6, #0E6E6E); }
-.feature.pk .badge.live { background: rgba(52,211,153,.14); color: #6EE7B7; }
-.feature.pk .badge.live::before { background: #34D399; box-shadow: 0 0 0 4px rgba(52,211,153,.2); }
-.links-row a.btn.pkb { border: 0; min-height: 44px; padding: 0 18px; border-radius: 14px; color: #fff; background: linear-gradient(135deg, var(--coral), var(--grape)); box-shadow: 0 12px 30px rgba(255,107,139,.3); }
-.links-row { align-items: center; gap: 8px; }
-.links-row a { padding: 0 13px; font-size: 14px; gap: 7px; white-space: nowrap; }
-.bkshots { position: relative; height: 540px; }
-/* Pati Karnem'deki telefon çerçevesinin aynısı; ekran görüntüsü üstten başlar, taşan kısım gizlenir */
-.bkshots .bkphone { height: 520px; }
-.bkshots .bkphone .screen { background: #161622; }
-.bkshots .bkphone .screen img { display: none; width: 100%; padding-top: 26px; background: #000; }
-body.tr .bkshots .bkphone .screen img[data-lang="tr"], body.en .bkshots .bkphone .screen img[data-lang="en"] { display: block; }
-.bkshots .b1 { right: 6%; top: 0; z-index: 2; }
-.bkshots .b2 { right: auto; left: 0; top: 40px; transform: rotate(-6deg); animation-delay: -3s; z-index: 1; }
-.bkshots .b2 { animation-name: floatyTilt; }
-@keyframes floatyTilt { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(-6deg) translateY(-10px); } }
-.bkshots .chip.c3 { top: 24px; left: -10px; animation-delay: -1s; }
-.bkshots .chip.c4 { bottom: 40px; right: 0; animation-delay: -4s; }
-.note { color: var(--soft); font-size: 13px; margin: 0 0 18px; }
-/* Benim Kredim gizlilik vurgusu */
-.trust { margin: 0 0 22px; padding: 16px; border-radius: 22px; background: rgba(20,184,166,.08); border: 1px solid rgba(45,212,191,.22); }
-.trust h4 { margin: 0 0 4px; font-family: "Baloo 2", sans-serif; font-size: 20px; }
-.trust p { margin: 0 0 12px; color: var(--soft); font-size: 14px; }
-.tchips { display: flex; flex-wrap: wrap; gap: 8px; }
-.tchips span.t {
-  display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; font-size: 13.5px; font-weight: 900;
-  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
-}
-.whatsnew {
-  margin: 0 0 18px; padding: 14px 16px; border-radius: 18px; border: 1px solid rgba(45,212,191,.25);
-  background: linear-gradient(135deg, rgba(20,184,166,.12), rgba(20,184,166,.03));
-}
-.whatsnew b { display: block; font-size: 14px; color: #6EE7B7; margin-bottom: 6px; }
-.whatsnew ul { margin: 0; padding-left: 18px; font-size: 14px; }
-.whatsnew li { margin: 3px 0; }
-
-/* DayMosaic tanıtımı (uygulamanın alacakaranlık moru ve şafak pembesi) */
-.feature.dm {
-  background: radial-gradient(120% 140% at 0% 0%, rgba(124,108,242,.28), transparent 55%),
-              radial-gradient(120% 140% at 100% 100%, rgba(242,138,176,.22), transparent 55%), var(--bg2);
-}
-.feature.dm .badge { background: rgba(124,108,242,.16); color: #C4B5FD; }
-.feature.dm .badge::before { background: #A78BFA; box-shadow: 0 0 0 4px rgba(167,139,250,.22); }
-.feature.dm .badge.live { background: rgba(52,211,153,.14); color: #6EE7B7; }
-.feature.dm .badge.live::before { background: #34D399; box-shadow: 0 0 0 4px rgba(52,211,153,.2); }
-.links-row a.btn.dmb { border: 0; min-height: 44px; padding: 0 18px; border-radius: 14px; color: #fff; background: linear-gradient(135deg, #7C6CF2, #F28AB0); box-shadow: 0 12px 30px rgba(124,108,242,.3); }
-.feature.dm h3 .dmname {
-  font-family: "Fraunces", Georgia, serif; font-weight: 600; font-variation-settings: "SOFT" 100;
-  background: linear-gradient(90deg, #8B7BF5, #F28AB0 65%, #F9C74F); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .08em;
-}
-.feature.dm .trust { background: rgba(124,108,242,.08); border-color: rgba(167,139,250,.24); }
-.btn.dmb { background: linear-gradient(135deg, #7C6CF2, #F28AB0); color: #fff; }
-.dmshots .bkphone .screen, .dmshots .bkphone .screen img { background: #0E0F22; }
-.dmshots .chip.c3 { top: 30px; left: -6px; }
-.tashots .bkphone .screen, .tashots .bkphone .screen img { background: #0E1A22; }
-.mosaic-row { display: flex; gap: 5px; margin: 0 0 22px; }
-.mosaic-row i { width: 22px; height: 22px; border-radius: 7px; display: block; }
-
-/* Proje ızgarası */
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
-.proj {
-  position: relative; padding: 26px; border-radius: 28px; background: var(--card); border: 1px solid var(--line);
-  min-height: 230px; display: flex; flex-direction: column; transition: transform .25s, border-color .25s;
-}
-.proj:hover { transform: translateY(-4px); border-color: rgba(255,255,255,.18); }
-.proj .ico { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; font-size: 28px; margin-bottom: 16px; }
-.proj h4 { font-family: "Baloo 2", sans-serif; font-size: 24px; margin: 0 0 4px; }
-.proj p { color: var(--soft); margin: 0 0 16px; font-size: 15px; }
-.proj .more { margin-top: auto; font-weight: 900; text-decoration: none; }
-.proj.soon { border-style: dashed; }
-.proj.soon .ico { background: rgba(255,255,255,.06); }
-.shimmer { height: 10px; border-radius: 6px; margin: 6px 0; background: linear-gradient(90deg, rgba(255,255,255,.05), rgba(255,255,255,.12), rgba(255,255,255,.05)); background-size: 200% 100%; animation: sh 2.4s linear infinite; }
-@keyframes sh { to { background-position: -200% 0; } }
-
-/* Değerler */
-.values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.value { padding: 26px; border-radius: 26px; background: var(--card); border: 1px solid var(--line); }
-.value b { display: block; font-family: "Baloo 2", sans-serif; font-size: 21px; margin: 12px 0 4px; }
-.value span { color: var(--soft); font-size: 15px; }
-.value .em { font-size: 30px; }
-
-/* İletişim */
-.contact {
-  text-align: center; padding: 56px 24px; border-radius: 36px; border: 1px solid var(--line);
-  background: radial-gradient(100% 120% at 50% 0%, rgba(122,91,234,.28), transparent 60%), var(--bg2);
-}
-.contact a.mail { font-family: "Baloo 2", sans-serif; font-size: clamp(24px, 4vw, 38px); font-weight: 800; text-decoration: none; }
-footer { padding: 34px 0 48px; color: var(--soft); font-size: 14px; display: flex; gap: 14px; justify-content: space-between; flex-wrap: wrap; }
-footer a { color: var(--soft); }
-
-/* Kaydırınca beliren öğeler */
-.reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
-.reveal.in { opacity: 1; transform: none; }
-
+/* Telefon */
+.ph { --w: 220px; position: relative; width: var(--w); aspect-ratio: 1 / 2.07; padding: calc(var(--w) * .034); border-radius: calc(var(--w) * .165);
+  background: linear-gradient(150deg, #34303F, #15131C 45%, #0E0D13); box-shadow: 0 60px 100px -30px rgba(0,0,0,.85), inset 0 0 0 1px rgba(255,255,255,.09), inset 0 1px 0 rgba(255,255,255,.14); }
+.ph .scr { position: relative; height: 100%; overflow: hidden; border-radius: calc(var(--w) * .135); background: var(--sb, #000); padding-top: calc(var(--w) * .1); }
+.ph .scr img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.ph .scr img[data-lang] { display: none; }
+body.tr .ph .scr img[data-lang="tr"], body.en .ph .scr img[data-lang="en"] { display: block; }
+.ph .isl { position: absolute; z-index: 2; top: calc(var(--w) * .062); left: 50%; translate: -50% 0; width: 31%; height: calc(var(--w) * .074); border-radius: 99px; background: #000; }
 [data-lang] { display: none; }
 body.tr [data-lang="tr"], body.en [data-lang="en"] { display: revert; }
 body.tr span[data-lang="tr"], body.en span[data-lang="en"] { display: inline; }
 body.tr img[data-lang="tr"], body.en img[data-lang="en"] { display: block; }
+@keyframes bob { 50% { transform: translateY(-12px); } }
 
-@media (max-width: 900px) {
-  .feature { grid-template-columns: 1fr; padding: 28px; }
-  .shots { height: 470px; }
-  .phone { width: 230px; height: 460px; right: 4%; }
-  .card-pdf { width: 190px; }
-  .feature.bk { grid-template-columns: 1fr; }
-  .feature.bk .bkshots { order: 2; }
-  .feature.dm { grid-template-columns: 1fr; }
-  .bkshots { height: 470px; }
-  .bkshots .bkphone { width: 220px; height: 440px; }
-  .grid, .values { grid-template-columns: 1fr; }
-  .nav nav > a { display: none; }
-  .dd-menu { right: -60px; width: 290px; }
+/* ============ KAHRAMAN ============ */
+.hero { position: relative; padding: 168px 0 40px; overflow-x: clip; }
+.hero-grid { display: grid; grid-template-columns: 1.02fr 1fr; gap: 40px; align-items: center; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 600; color: var(--soft); letter-spacing: .2px; }
+.eyebrow::before { content: ""; width: 28px; height: 1px; background: linear-gradient(90deg, transparent, var(--soft)); }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(50px, 7.2vw, 100px); line-height: .96; letter-spacing: -.032em; margin: 22px 0 0; }
+h1 .grad { font-weight: 800; }
+.lead { max-width: 500px; margin: 28px 0 38px; color: var(--soft); font-size: clamp(17px, 1.6vw, 19px); line-height: 1.6; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.proof { display: flex; align-items: center; gap: 14px; margin-top: 44px; color: var(--soft); font-size: 14.5px; }
+.proof .stack { display: flex; }
+.proof .stack img { width: 36px; height: 36px; border-radius: 11px; box-shadow: 0 0 0 3px var(--bg); }
+.proof .stack img + img { margin-left: -9px; }
+.proof b { color: var(--ink); font-weight: 700; }
+
+.fan { position: relative; height: 640px; perspective: 1600px; }
+.fan::before { content: ""; position: absolute; inset: 8% 4%; border-radius: 50%; background: radial-gradient(closest-side, rgba(122,91,234,.38), rgba(91,196,245,.12) 55%, transparent); filter: blur(20px); }
+.fan-in { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .6s var(--ease); }
+.slot { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) translate(var(--x), var(--y)) rotate(var(--r)); }
+.slot .ph { --w: 214px; animation: bob 7s ease-in-out infinite; }
+.slot:nth-child(1) { --x: -205px; --y: 52px; --r: -11deg; z-index: 1; }
+.slot:nth-child(2) { --x: -70px; --y: -4px; --r: -3.5deg; z-index: 4; }
+.slot:nth-child(3) { --x: 70px; --y: 10px; --r: 3.5deg; z-index: 3; }
+.slot:nth-child(4) { --x: 205px; --y: 58px; --r: 11deg; z-index: 1; }
+.slot:nth-child(1) .ph { animation-delay: -1.5s; } .slot:nth-child(3) .ph { animation-delay: -3s; } .slot:nth-child(4) .ph { animation-delay: -4.5s; }
+.slot:nth-child(1) .ph, .slot:nth-child(4) .ph { filter: brightness(.78); }
+
+/* Kayan şerit */
+.marquee { position: relative; margin-top: 70px; border-block: 1px solid var(--line); padding: 22px 0; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.track { width: max-content; animation: slide 55s linear infinite; }
+body.tr .track[data-lang="tr"], body.en .track[data-lang="en"] { display: flex; }
+.marquee:hover .track { animation-play-state: paused; }
+.track span.it { display: inline-flex; align-items: center; gap: 14px; padding: 0 26px; white-space: nowrap; font-family: var(--display); font-size: 22px; font-weight: 600; letter-spacing: -.02em; color: #CFCBDC; }
+.track img { width: 28px; height: 28px; border-radius: 8px; }
+.track .star { width: 14px; height: 14px; color: var(--indigo); fill: currentColor; stroke: none; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* ============ BÖLÜM BAŞLIKLARI ============ */
+section { position: relative; padding: 140px 0; }
+.label { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); }
+.label i { width: 7px; height: 7px; border-radius: 2px; background: var(--brand); transform: rotate(45deg); }
+h2 { font-family: var(--display); font-weight: 700; font-size: clamp(38px, 5.4vw, 72px); line-height: 1.02; letter-spacing: -.03em; margin: 18px 0 0; }
+.shead { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: end; margin-bottom: 40px; }
+.shead p { color: var(--soft); font-size: 18px; margin: 0; max-width: 440px; justify-self: end; }
+
+/* ============ UYGULAMALAR: yapışkan sahne ============ */
+.story { display: grid; grid-template-columns: 1fr 1.05fr; gap: 40px; }
+.chap { min-height: 96vh; display: flex; align-items: center; opacity: .22; transition: opacity .6s; }
+.chap.on { opacity: 1; }
+.chap-in { max-width: 500px; }
+.meta { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; font-size: 13px; font-weight: 700; color: var(--dim); letter-spacing: .08em; }
+.meta .no { font-variant-numeric: tabular-nums; }
+.meta .no b { color: var(--ink); }
+.badge { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .02em; color: #7CEBC0; background: rgba(52,211,153,.1); box-shadow: inset 0 0 0 1px rgba(52,211,153,.2); }
+.badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #34D399; box-shadow: 0 0 10px #34D399; }
+.badge.soon { color: #F7D48C; background: rgba(245,196,98,.1); box-shadow: inset 0 0 0 1px rgba(245,196,98,.22); }
+.badge.soon::before { background: #F5C462; box-shadow: 0 0 10px #F5C462; }
+.name { display: flex; align-items: center; gap: 18px; }
+.name img { width: 68px; height: 68px; border-radius: 19px; box-shadow: 0 16px 40px -10px color-mix(in srgb, var(--a1) 60%, transparent); }
+.chap h3 { font-family: var(--display); font-weight: 700; font-size: clamp(40px, 4.6vw, 60px); line-height: 1; letter-spacing: -.03em; margin: 0; }
+.dm h3.serif { font-family: "Fraunces", Georgia, serif; font-weight: 600; letter-spacing: -.02em; }
+.chap .tag { font-size: 19px; line-height: 1.55; color: #C9C5D6; margin: 24px 0 30px; }
+.chap .tag em { font-style: normal; color: var(--a1); }
+.flist { list-style: none; margin: 0 0 32px; padding: 0; border-top: 1px solid var(--line); }
+.flist li { display: flex; align-items: center; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; color: #DCD8E7; }
+.flist .ic { color: var(--a1); width: 19px; height: 19px; }
+.flist li.priv { color: var(--soft); font-size: 14.5px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+.fine { margin: 22px 0 0; color: var(--dim); font-size: 12.5px; line-height: 1.55; }
+.mvis { display: none; }
+
+.stage-col { position: relative; }
+.stage { position: sticky; top: 90px; height: calc(100vh - 120px); max-height: 820px; }
+.stage .glow { position: absolute; inset: -6% -14%; opacity: 0; transition: opacity 1s;
+  background: radial-gradient(closest-side at 55% 50%, color-mix(in srgb, var(--a1) 34%, transparent), color-mix(in srgb, var(--a2) 14%, transparent) 55%, transparent); }
+.stage .frame { position: absolute; inset: 0; border-radius: 40px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(255,255,255,.025), rgba(255,255,255,.005)); overflow: hidden; }
+.stage .frame::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px); background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(closest-side, #000, transparent); mask-image: radial-gradient(closest-side, #000, transparent); }
+.set { position: absolute; inset: 0; opacity: 0; transform: translateY(40px) scale(.96); transition: opacity .7s, transform 1s var(--ease); pointer-events: none; }
+.set > * { position: absolute; left: 50%; top: 47%; }
+.set .main { --w: min(250px, calc((100vh - 240px) / 2.1)); transform: translate(-16%, -50%); z-index: 2; }
+.set .second { transform: translate(-112%, -44%) rotate(-8deg); z-index: 1; }
+.set .second.ph { --w: min(214px, calc((100vh - 280px) / 2.1)); filter: brightness(.75); }
+.set .card { width: min(210px, 34vh); border-radius: 14px; overflow: hidden; border: 6px solid #fff; box-shadow: 0 40px 80px -20px rgba(0,0,0,.8); transform: translate(-112%, -30%) rotate(-8deg); }
+.set .card img { display: block; width: 100%; }
+.story[data-active="pk"] .set.pk, .story[data-active="bk"] .set.bk, .story[data-active="dm"] .set.dm, .story[data-active="ta"] .set.ta { opacity: 1; transform: none; }
+.story[data-active="pk"] .glow.pk, .story[data-active="bk"] .glow.bk, .story[data-active="dm"] .glow.dm, .story[data-active="ta"] .glow.ta { opacity: 1; }
+.chip { display: flex; align-items: center; gap: 10px; padding: 8px 15px 8px 8px; border-radius: 15px; white-space: nowrap; z-index: 3;
+  background: rgba(255,255,255,.97); color: #1D1728; font-weight: 700; font-size: 13.5px; box-shadow: 0 24px 50px -12px rgba(0,0,0,.6); }
+.chip .ci { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--a1), var(--a2)); }
+.chip .ci .ic { width: 16px; height: 16px; stroke-width: 2.2; }
+.set .chip.c1 { transform: translate(-128%, -330%); }
+.set .chip.c2 { transform: translate(44%, 320%); }
+.snav { position: absolute; left: 50%; bottom: 22px; translate: -50% 0; z-index: 5; display: flex; gap: 6px; padding: 6px; border-radius: 18px;
+  background: rgba(13,12,19,.7); border: 1px solid var(--line); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.snav button { width: 40px; height: 40px; padding: 0; border: 0; border-radius: 12px; background: none; cursor: pointer; opacity: .45; transition: opacity .3s, transform .3s, background .3s; }
+.snav button img { width: 32px; height: 32px; border-radius: 9px; display: block; margin: auto; }
+.snav button:hover { opacity: .8; }
+.story[data-active="pk"] .snav [data-go="pk"], .story[data-active="bk"] .snav [data-go="bk"], .story[data-active="dm"] .snav [data-go="dm"], .story[data-active="ta"] .snav [data-go="ta"] { opacity: 1; background: rgba(255,255,255,.08); }
+
+.next { display: flex; align-items: center; gap: 18px; padding: 26px 30px; border-radius: 24px; border: 1px dashed var(--line2); color: var(--soft); margin-top: 20px; }
+.next .ib { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: rgba(255,255,255,.05); color: var(--ink); }
+.next b { display: block; color: var(--ink); font-weight: 700; font-size: 16.5px; }
+.next div > span { font-size: 15px; }
+
+/* ============ YAKLAŞIM: bento ============ */
+.bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+.tile { position: relative; overflow: hidden; border-radius: 28px; padding: 34px; background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.012));
+  border: 1px solid var(--line); transition: border-color .4s; }
+.tile:hover { border-color: var(--line2); }
+.tile .tl { font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.tile h3 { font-family: var(--display); font-weight: 700; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.08; letter-spacing: -.022em; margin: 14px 0 10px; }
+.tile p { color: var(--soft); margin: 0; font-size: 15.5px; max-width: 420px; }
+.t-priv { grid-column: span 7; grid-row: span 2; background: radial-gradient(90% 70% at 0% 0%, rgba(52,220,198,.10), transparent 60%), linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.012)); }
+.t-mosaic { grid-column: span 5; }
+.t-stat { grid-column: span 5; }
+.t-log { grid-column: span 6; }
+.t-mix { grid-column: span 6; }
+.plist { list-style: none; padding: 0; margin: 30px 0 0; display: grid; gap: 10px; }
+.plist li { display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-radius: 18px; background: rgba(255,255,255,.03); border: 1px solid var(--line); }
+.plist img { width: 42px; height: 42px; border-radius: 12px; flex: none; }
+.plist b { display: block; font-weight: 700; font-size: 15px; }
+.plist span { color: var(--soft); font-size: 14.5px; line-height: 1.45; }
+.plist .ok { margin-left: auto; width: 26px; height: 26px; flex: none; border-radius: 50%; display: grid; place-items: center; background: rgba(52,211,153,.14); color: #6EE7B7; }
+.plist .ok .ic { width: 14px; height: 14px; stroke-width: 2.6; }
+.mos { display: grid; grid-template-columns: repeat(14, 1fr); gap: 5px; margin-top: 26px; }
+.mos i { aspect-ratio: 1; border-radius: 5px; background: rgba(255,255,255,.06); transition: background-color 1.2s; }
+.stat { display: flex; align-items: flex-end; gap: 18px; }
+.stat .big { font-family: var(--display); font-weight: 800; font-size: 120px; line-height: .8; letter-spacing: -.06em; background: var(--brand); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .05em; }
+.stat .txt { padding-bottom: 6px; }
+.stat .txt b { display: block; font-family: var(--display); font-size: 22px; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
+.stat .txt span { color: var(--soft); font-size: 14.5px; }
+.stat-icons { display: flex; gap: 8px; margin-top: 26px; }
+.stat-icons img { width: 44px; height: 44px; border-radius: 13px; }
+.stat-icons img.soon { opacity: .35; filter: grayscale(.6); }
+.log { list-style: none; margin: 22px 0 0; padding: 0; position: relative; }
+.log::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 1px; background: linear-gradient(var(--line2), transparent); }
+.log li { position: relative; padding: 6px 0 6px 28px; color: #D6D2E2; font-size: 15px; }
+.log li::before { content: ""; position: absolute; left: 1px; top: 14px; width: 11px; height: 11px; border-radius: 50%; background: var(--bg2); box-shadow: inset 0 0 0 2px #34DCC6; }
+.log-head { display: flex; align-items: center; gap: 10px; margin-top: 20px; font-size: 13.5px; color: var(--soft); }
+.log-head img { width: 24px; height: 24px; border-radius: 7px; }
+.mix { display: flex; align-items: center; gap: 18px; margin-top: 30px; }
+.drops { display: flex; gap: 10px; }
+.drops i { width: 18px; height: 24px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; animation: drip 3.6s ease-in-out infinite; }
+.drops i:nth-child(1) { background: #E5484D; } .drops i:nth-child(2) { background: #F5C462; animation-delay: -1.2s; } .drops i:nth-child(3) { background: #3E7BEA; animation-delay: -2.4s; }
+@keyframes drip { 50% { transform: translateY(6px) scale(.9); } }
+.mix .eq { color: var(--dim); font-size: 22px; }
+.mix .pot { width: 74px; height: 74px; border-radius: 50%; animation: hue 9s ease-in-out infinite; box-shadow: 0 0 40px -6px currentColor, inset 0 -10px 20px rgba(0,0,0,.25); }
+@keyframes hue { 0%,100% { background: #E87A4F; color: #E87A4F; } 33% { background: #6D8E4A; color: #6D8E4A; } 66% { background: #8A5CC8; color: #8A5CC8; } }
+.mix .pct { font-family: var(--display); font-weight: 700; font-size: 40px; letter-spacing: -.04em; line-height: 1; }
+.mix .pct small { display: block; font-family: "Manrope", sans-serif; font-size: 12.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin-top: 6px; }
+
+/* ============ İLETİŞİM ============ */
+.contact { text-align: center; padding: 120px 0 130px; overflow: hidden; }
+.contact::before { content: ""; position: absolute; left: 50%; top: 50%; width: 900px; height: 600px; translate: -50% -50%; z-index: -1;
+  background: radial-gradient(closest-side, rgba(122,91,234,.30), rgba(91,196,245,.08) 60%, transparent); }
+.contact h2 { font-size: clamp(48px, 8.4vw, 120px); letter-spacing: -.035em; margin-top: 22px; }
+.contact p { color: var(--soft); font-size: 18px; margin: 26px auto 40px; max-width: 480px; }
+.mailrow { display: inline-flex; align-items: center; gap: 8px; padding: 8px 8px 8px 26px; border-radius: 22px; background: rgba(255,255,255,.04); border: 1px solid var(--line2); }
+.mailrow a { font-family: var(--display); font-weight: 600; font-size: clamp(18px, 2.4vw, 26px); letter-spacing: -.01em; text-decoration: none; margin-right: 12px; }
+.copy { height: 46px; padding: 0 16px; border-radius: 15px; border: 0; cursor: pointer; font: inherit; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: #0B0A10; transition: transform .2s; }
+.copy:hover { transform: translateY(-1px); }
+.copy .ic { width: 16px; height: 16px; }
+
+/* ============ ALT BİLGİ ============ */
+footer { border-top: 1px solid var(--line); padding-top: 70px; overflow: hidden; }
+.fgrid { display: grid; grid-template-columns: 1.5fr repeat(4, 1fr); gap: 32px; }
+.fbrand p { color: var(--soft); font-size: 14.5px; margin: 18px 0 0; max-width: 270px; }
+.fcol h5 { margin: 4px 0 14px; font-size: 13px; font-weight: 700; color: var(--ink); }
+.fcol a { display: block; color: var(--soft); text-decoration: none; font-size: 14px; padding: 4px 0; transition: color .2s; }
+.fcol a:hover { color: var(--ink); }
+.fbottom { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 60px; padding: 22px 0; border-top: 1px solid var(--line); color: var(--dim); font-size: 13.5px; }
+.fbottom a { color: var(--soft); text-decoration: none; }
+.mega { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: clamp(76px, 18vw, 262px); line-height: .78; white-space: nowrap; letter-spacing: -.03em; text-align: center; margin: 10px 0 -2.2vw; user-select: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,0) 85%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Kaydırınca belirme */
+.rv { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
+.rv.in { opacity: 1; transform: none; }
+
+/* ============ DUYARLI ============ */
+@media (max-width: 1080px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero { padding-top: 140px; text-align: center; }
+  .lead { margin-inline: auto; } .cta, .proof { justify-content: center; }
+  .fan { height: 560px; margin-top: 10px; }
 }
-@media (max-width: 520px) {
-  .perks { grid-template-columns: 1fr; }
-  .chip { font-size: 12px; padding: 8px 10px; }
+@media (max-width: 920px) {
+  .links > a { display: none; }
+  .shead { grid-template-columns: 1fr; } .shead p { justify-self: start; }
+  .story { grid-template-columns: 1fr; }
+  .stage-col { display: none; }
+  .chap { min-height: 0; opacity: 1; padding: 56px 0; border-top: 1px solid var(--line); }
+  .chap-in { max-width: none; }
+  .mvis { display: flex; justify-content: center; position: relative; height: 470px; margin: 8px 0 34px; }
+  .mvis::before { content: ""; position: absolute; inset: 0 5%; background: radial-gradient(closest-side, color-mix(in srgb, var(--a1) 30%, transparent), transparent); }
+  .mvis .ph { --w: 200px; position: absolute; top: 10px; }
+  .mvis .ph:first-child { translate: -44% 30px; rotate: -7deg; filter: brightness(.75); }
+  .mvis .ph:last-child { translate: 28% 0; }
+  .mvis .card { position: absolute; top: 90px; width: 160px; border: 5px solid #fff; border-radius: 12px; overflow: hidden; translate: -58% 0; rotate: -8deg; }
+  .mvis .card img { display: block; width: 100%; }
+  .bento { grid-template-columns: 1fr; }
+  .bento > * { grid-column: auto !important; grid-row: auto !important; }
+  .fgrid { grid-template-columns: 1fr 1fr; } .fbrand { grid-column: 1 / -1; }
+  section { padding: 100px 0; }
+}
+@media (max-width: 560px) {
+  .wrap { padding: 0 18px; }
+  .top { top: 8px; padding: 0 8px; }
+  .bar { padding: 0 6px 0 12px; gap: 8px; height: 58px; }
+  .logo img { height: 24px; } .logo b { font-size: 22px; } .logo small { font-size: 10.5px; }
+  .logo { gap: 8px; } .dd-btn { padding: 0 6px; font-size: 14px; } .links { gap: 2px; }
+  .lang button { padding: 5px 8px; }
+  .dd-menu { left: auto; right: -70px; translate: 0 0; width: min(330px, calc(100vw - 24px)); }
+  .lang { margin-left: 0; }
+  .hero { padding-top: 120px; }
+  .btn { height: 50px; padding: 0 20px; }
+  .fan { height: 440px; }
+  .slot .ph { --w: 150px; }
+  .slot:nth-child(1) { --x: -112px; --y: 40px; } .slot:nth-child(2) { --x: -40px; } .slot:nth-child(3) { --x: 40px; } .slot:nth-child(4) { --x: 112px; --y: 44px; }
+  .proof { flex-direction: column; gap: 10px; margin-top: 34px; }
+  .eyebrow::before { display: none; }
+  .track span.it { font-size: 18px; padding: 0 18px; }
+  .mvis { height: 400px; } .mvis .ph { --w: 170px; }
+  .tile { padding: 26px; }
+  .stat .big { font-size: 96px; }
+  .mos { grid-template-columns: repeat(8, 1fr); }
+  .mailrow { flex-direction: column; padding: 18px; gap: 14px; } .mailrow a { margin: 0; }
+  .next { flex-wrap: wrap; }
+}
+@media (max-width: 400px) {
+  .dd .ddl { display: none; } .dd .gridic { display: block; }
 }
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .reveal { opacity: 1; transform: none; }
+  .rv { opacity: 1; transform: none; }
 }
 </style>
 </head>
 <body class="tr">
-<div class="aurora"><span></span><span></span><span></span></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-check-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7z"/><path d="m8.5 8.5 7 7"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18.5h.01M12 18.5h.01M16 18.5h.01"/></symbol>
+    <symbol id="i-bars" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".6"/><circle cx="17.5" cy="10.5" r=".6"/><circle cx="8.5" cy="7.5" r=".6"/><circle cx="6.5" cy="12.5" r=".6"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.6-.8 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16a6 6 0 0 0 6-6c0-4.9-4.5-8.6-10-8.6z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/><path d="M7.2 15h9.6"/></symbol>
+    <symbol id="i-inf" viewBox="0 0 24 24"><path d="M12 12c-2-2.7-4-4-6-4a4 4 0 0 0 0 8c2 0 4-1.3 6-4zm0 0c2 2.7 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.3-6 4z"/></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></symbol>
+    <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21 8.5 9 12 3l3.5 6z"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3.3.4 1.6 1.4 2.8 2.5 2.8z"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r=".8"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15v4M17 17h4"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+  </defs>
+</svg>
 
-<header>
-  <div class="wrap nav">
+<div class="noise" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="bar">
     <a class="logo" href="#"><img src="assets/flyscripts-mark.svg" alt=""><span class="wm"><b>flyscripts</b><small>app studios</small></span></a>
-    <nav>
+    <nav class="links">
       <div class="dd">
-        <button class="dd-btn" aria-haspopup="true" aria-expanded="false">
-          <span data-lang="tr">Projeler</span><span data-lang="en">Projects</span> <span class="caret">▾</span></button>
+        <button class="dd-btn" aria-haspopup="true" aria-expanded="false"><svg class="ic gridic"><use href="#i-grid"/></svg><span class="ddl"><span data-lang="tr">Uygulamalar</span><span data-lang="en">Apps</span></span><svg class="ic caret"><use href="#i-chev"/></svg></button>
         <div class="dd-menu" role="menu">
           <a role="menuitem" href="patikarnem/"><img src="assets/pati-icon.svg" alt=""><span><b>Pati Karnem</b>
             <small><span data-lang="tr">Evcil dost sağlık karnesi · Google Play’de</span><span data-lang="en">Pet health card · On Google Play</span></small></span></a>
@@ -312,350 +430,478 @@ body.tr img[data-lang="tr"], body.en img[data-lang="en"] { display: block; }
             <small><span data-lang="tr">Tek satır günlük · Google Play’de</span><span data-lang="en">One-line journal · On Google Play</span></small></span></a>
           <a role="menuitem" href="tintalchemist/"><img src="assets/ta-icon.png" alt=""><span><b>Tint Alchemist</b>
             <small><span data-lang="tr">Renk karıştırma bulmacası · Yakında</span><span data-lang="en">Colour mixing puzzle · Coming soon</span></small></span></a>
-          <a role="menuitem" class="all" href="#projeler"><span data-lang="tr">Tüm projeler →</span><span data-lang="en">All projects →</span></a>
         </div>
       </div>
+      <a href="#yaklasim"><span data-lang="tr">Yaklaşım</span><span data-lang="en">Approach</span></a>
       <a href="#iletisim"><span data-lang="tr">İletişim</span><span data-lang="en">Contact</span></a>
+      <div class="lang"><button data-l="tr">TR</button><button data-l="en">EN</button></div>
     </nav>
-    <div class="lang"><button data-l="tr">TR</button><button data-l="en">EN</button></div>
   </div>
 </header>
 
 <main>
-  <div class="wrap hero">
-    <img class="mark" src="assets/flyscripts-mark.svg" alt="flyscripts">
-    <div>
-      <span class="eyebrow">flyscripts</span>
+  <!-- ============ KAHRAMAN ============ -->
+  <div class="hero">
+    <div class="halo" aria-hidden="true"></div>
+    <div class="gridlines" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow rv"><span data-lang="tr">Mobil uygulama stüdyosu</span><span data-lang="en">Mobile app studio</span></span>
+        <h1 class="rv" style="--d:.08s">
+          <span data-lang="tr">Fikirleri <span class="grad">uçuran</span> uygulamalar.</span>
+          <span data-lang="en">Apps that let ideas <span class="grad">fly.</span></span>
+        </h1>
+        <p class="lead rv" style="--d:.16s">
+          <span data-lang="tr">Gündelik hayatı kolaylaştıran, rengârenk ve özenle tasarlanmış mobil uygulamalar üretiyoruz.</span>
+          <span data-lang="en">We build colourful, carefully crafted mobile apps that make everyday life easier.</span>
+        </p>
+        <div class="cta rv" style="--d:.24s">
+          <a class="btn light" href="#uygulamalar"><span data-lang="tr">Uygulamaları keşfedin</span><span data-lang="en">Explore the apps</span><svg class="ic arrow"><use href="#i-arrow"/></svg></a>
+          <a class="btn line" href="#iletisim"><span data-lang="tr">Bize yazın</span><span data-lang="en">Get in touch</span></a>
+        </div>
+        <div class="proof rv" style="--d:.32s">
+          <span class="stack"><img src="assets/pati-icon.svg" alt=""><img src="assets/bk-icon.png" alt=""><img src="assets/dm-icon.png" alt=""><img src="assets/ta-icon.png" alt=""></span>
+          <span><span data-lang="tr"><b>3 uygulama</b> Google Play’de, 1 tanesi yolda</span><span data-lang="en"><b>3 apps</b> on Google Play, 1 on the way</span></span>
+        </div>
+      </div>
+      <div class="fan rv" style="--d:.2s" aria-hidden="true">
+        <div class="fan-in">
+          <div class="slot"><div class="ph bk"><span class="isl"></span><div class="scr"><img data-lang="tr" src="assets/bk-tr-01.jpg" alt=""><img data-lang="en" src="assets/bk-en-01.jpg" alt=""></div></div></div>
+          <div class="slot"><div class="ph pk"><span class="isl"></span><div class="scr"><img src="assets/pati-home.jpg?v=2" alt=""></div></div></div>
+          <div class="slot"><div class="ph dm"><span class="isl"></span><div class="scr"><img data-lang="tr" src="assets/dm-today-tr.jpg" alt=""><img data-lang="en" src="assets/dm-today-en.jpg" alt=""></div></div></div>
+          <div class="slot"><div class="ph ta"><span class="isl"></span><div class="scr"><img data-lang="tr" src="assets/ta-game-tr.jpg" alt=""><img data-lang="en" src="assets/ta-game-en.jpg" alt=""></div></div></div>
+        </div>
+      </div>
     </div>
-    <h1>
-      <span data-lang="tr">Fikirleri <span class="grad">uçuran</span> uygulamalar</span>
-      <span data-lang="en">Apps that let ideas <span class="grad">fly</span></span>
-    </h1>
-    <p class="lead">
-      <span data-lang="tr">flyscripts app studios, gündelik hayatı kolaylaştıran, rengârenk ve özenle tasarlanmış mobil uygulamalar üretir.</span>
-      <span data-lang="en">flyscripts app studios builds colorful, carefully crafted mobile apps that make everyday life easier.</span>
-    </p>
-    <div class="cta">
-      <a class="btn primary" href="#projeler"><span data-lang="tr">Projelerimizi keşfedin</span><span data-lang="en">Explore our projects</span> →</a>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="track" data-lang="tr">
+        <span class="it"><img src="assets/pati-icon.svg" alt="">Aşı ve ilaç hatırlatmaları</span><span class="it"><svg class="ic star"><use href="#i-star"/></svg></span>
+        <span class="it"><img src="assets/bk-icon.png" alt="">Taksit takvimi</span><span class="it"><svg class="ic star"><use href="#i-star"/></svg></span>
+        <span class="it"><img src="assets/dm-icon.png" alt="">Yılın renkli mozaiği</span><span class="it"><svg class="ic star"><use href="#i-star"/></svg></span>
+        <span class="it"><img src="assets/ta-icon.png" alt="">Damla damla renk simyası</span><span class="it"><svg class="ic star"><use href="#i-star"/></svg></span>
+        <span class="it"><img src="assets/pati-icon.svg" alt="">PDF sağlık karnesi</span><span class="it"><svg class="ic star"><use href="#i-star"/></svg></span>
+        <span class="it"><img src="assets/bk-icon.png" alt="">%100 çevrimdışı</span><span class="it"><svg class="ic star"><use href="#i-star"/></svg></span>
+        <span class="it"><img src="assets/dm-icon.png" alt="">Her gün tek satır</span><span class="it"><svg class="ic star"><use href="#i-star"/></svg></span>
+        <span class="it"><img src="assets/ta-icon.png" alt="">Sınırsız seviye</span><span class="it"><svg class="ic star"><use href="#i-star"/></svg></span>
+        <span class="it"><img src="assets/pati-icon.svg" alt="">Aşı ve ilaç hatırlatmaları</span><span class="it"><svg class="ic star"><use href="#i-star"/></svg></span>
+        <span class="it"><img src="assets/bk-icon.png" alt="">Taksit takvimi</span><span class="it"><svg class="ic star"><use href="#i-star"/></svg></span>
+        <span class="it"><img src="assets/dm-icon.png" alt="">Yılın renkli mozaiği</span><span class="it"><svg class="ic star"><use href="#i-star"/></svg></span>
+        <span class="it"><img src="assets/ta-icon.png" alt="">Damla damla renk simyası</span><span class="it"><svg class="ic star"><use href="#i-star"/></svg></span>
+        <span class="it"><img src="assets/pati-icon.svg" alt="">PDF sağlık karnesi</span><span class="it"><svg class="ic star"><use href="#i-star"/></svg></span>
+        <span class="it"><img src="assets/bk-icon.png" alt="">%100 çevrimdışı</span><span class="it"><svg class="ic star"><use href="#i-star"/></svg></span>
+        <span class="it"><img src="assets/dm-icon.png" alt="">Her gün tek satır</span><span class="it"><svg class="ic star"><use href="#i-star"/></svg></span>
+        <span class="it"><img src="assets/ta-icon.png" alt="">Sınırsız seviye</span><span class="it"><svg class="ic star"><use href="#i-star"/></svg></span>
+      </div>
+      <div class="track" data-lang="en">
+        <span class="it"><img src="assets/pati-icon.svg" alt="">Vaccine &amp; medication reminders</span><span class="it"><svg class="ic star"><use href="#i-star"/></svg></span>
+        <span class="it"><img src="assets/bk-icon.png" alt="">Installment calendar</span><span class="it"><svg class="ic star"><use href="#i-star"/></svg></span>
+        <span class="it"><img src="assets/dm-icon.png" alt="">Your year as a mosaic</span><span class="it"><svg class="ic star"><use href="#i-star"/></svg></span>
+        <span class="it"><img src="assets/ta-icon.png" alt="">Colour alchemy, drop by drop</span><span class="it"><svg class="ic star"><use href="#i-star"/></svg></span>
+        <span class="it"><img src="assets/pati-icon.svg" alt="">PDF health card</span><span class="it"><svg class="ic star"><use href="#i-star"/></svg></span>
+        <span class="it"><img src="assets/bk-icon.png" alt="">100% offline</span><span class="it"><svg class="ic star"><use href="#i-star"/></svg></span>
+        <span class="it"><img src="assets/dm-icon.png" alt="">One line a day</span><span class="it"><svg class="ic star"><use href="#i-star"/></svg></span>
+        <span class="it"><img src="assets/ta-icon.png" alt="">Endless levels</span><span class="it"><svg class="ic star"><use href="#i-star"/></svg></span>
+        <span class="it"><img src="assets/pati-icon.svg" alt="">Vaccine &amp; medication reminders</span><span class="it"><svg class="ic star"><use href="#i-star"/></svg></span>
+        <span class="it"><img src="assets/bk-icon.png" alt="">Installment calendar</span><span class="it"><svg class="ic star"><use href="#i-star"/></svg></span>
+        <span class="it"><img src="assets/dm-icon.png" alt="">Your year as a mosaic</span><span class="it"><svg class="ic star"><use href="#i-star"/></svg></span>
+        <span class="it"><img src="assets/ta-icon.png" alt="">Colour alchemy, drop by drop</span><span class="it"><svg class="ic star"><use href="#i-star"/></svg></span>
+        <span class="it"><img src="assets/pati-icon.svg" alt="">PDF health card</span><span class="it"><svg class="ic star"><use href="#i-star"/></svg></span>
+        <span class="it"><img src="assets/bk-icon.png" alt="">100% offline</span><span class="it"><svg class="ic star"><use href="#i-star"/></svg></span>
+        <span class="it"><img src="assets/dm-icon.png" alt="">One line a day</span><span class="it"><svg class="ic star"><use href="#i-star"/></svg></span>
+        <span class="it"><img src="assets/ta-icon.png" alt="">Endless levels</span><span class="it"><svg class="ic star"><use href="#i-star"/></svg></span>
+      </div>
     </div>
   </div>
 
-  <!-- Öne çıkan: Pati Karnem -->
-  <section id="pati-karnem">
+  <!-- ============ UYGULAMALAR ============ -->
+  <section id="uygulamalar">
     <div class="wrap">
-      <div class="feature pk reveal">
-        <div>
-          <img class="appicon" src="assets/pati-icon.svg" alt="" style="box-shadow:0 12px 30px rgba(255,94,138,.4)">
-          <span class="badge live"><span data-lang="tr">Google Play’de yayında</span><span data-lang="en">Live on Google Play</span></span>
-          <h3><span class="paw">Pati Karnem</span> 🐾</h3>
-          <p class="tag">
-            <span data-lang="tr">Dostunuzun dijital sağlık karnesi. Aşılar, ilaçlar, veteriner ziyaretleri ve daha fazlası; hiçbir tarihi kaçırmayın.</span>
-            <span data-lang="en">Your pet’s digital health card. Vaccines, medications, vet visits and more; never miss a date.</span>
-          </p>
-          <ul class="perks">
-            <li><i style="background:rgba(76,141,255,.18)">💉</i><span><span data-lang="tr">Aşı ve ilaç takibi, zamanında hatırlatma</span><span data-lang="en">Vaccine &amp; medication tracking with reminders</span></span></li>
-            <li><i style="background:rgba(255,107,139,.18)">📄</i><span><span data-lang="tr">Tek dokunuşla sağlık karnesi (PDF)</span><span data-lang="en">One-tap health card (PDF)</span></span></li>
-            <li><i style="background:rgba(20,184,166,.18)">🗺️</i><span><span data-lang="tr">Yakındaki veterinerler haritada</span><span data-lang="en">Nearby vets on the map</span></span></li>
-            <li><i style="background:rgba(255,182,39,.18)">⚖️</i><span><span data-lang="tr">Kilo grafiği ve harcama takibi</span><span data-lang="en">Weight chart &amp; spending tracker</span></span></li>
-            <li><i style="background:rgba(139,92,246,.18)">🖼️</i><span><span data-lang="tr">Her dosta özel fotoğraf galerisi</span><span data-lang="en">A photo gallery for every pet</span></span></li>
-            <li><i style="background:rgba(255,255,255,.08)">☁️</i><span><span data-lang="tr">Hesabınızla her cihazdan erişim</span><span data-lang="en">Access from any device with your account</span></span></li>
-          </ul>
-          <div class="links-row">
-            <a class="btn pkb" href="https://play.google.com/store/apps/details?id=com.flyscripts.patikarnem" target="_blank" rel="noopener">
-              ▶ <span data-lang="tr">Google Play’de aç</span><span data-lang="en">Open on Google Play</span></a>
-            <a href="patikarnem/gizlilik.html"><span class="i">🔒</span><span data-lang="tr">Gizlilik Politikası</span><span data-lang="en">Privacy Policy</span></a>
-            <a href="patikarnem/hesap-silme.html"><span class="i">🗑️</span><span data-lang="tr">Hesap ve veri silme</span><span data-lang="en">Account &amp; data deletion</span></a>
-            <a href="patikarnem/"><span class="i">📖</span><span data-lang="tr">Uygulama sayfası</span><span data-lang="en">App page</span></a>
-          </div>
+      <div class="shead">
+        <div class="rv">
+          <span class="label"><i></i><span data-lang="tr">Uygulamalar</span><span data-lang="en">Apps</span></span>
+          <h2><span data-lang="tr">Tüm uygulamalarda<br>aynı özen.</span><span data-lang="en">The same care<br>in every app.</span></h2>
         </div>
-        <div class="shots" aria-hidden="true">
-          <div class="card-pdf"><img src="assets/pati-karne.jpg" alt=""></div>
-          <div class="phone"><div class="notch"></div><div class="screen"><img src="assets/pati-home.jpg?v=2" alt="" style="padding-top:26px;background:#16111F"></div></div>
-          <div class="chip c1">💊 <span data-lang="tr">Vitamin · Bugün</span><span data-lang="en">Vitamin · Today</span></div>
-          <div class="chip c2">✅ <span data-lang="tr">Kaydedildi!</span><span data-lang="en">Saved!</span></div>
-        </div>
+        <p class="rv" style="--d:.1s"><span data-lang="tr">Her biri küçük bir sorunu güzelce çözmek için tasarlandı: evcil dostunuzun sağlığından kredi taksitlerinize, günlüğünüzden bir renk bulmacasına.</span>
+          <span data-lang="en">Each one is designed to solve a small problem beautifully: from your pet’s health to your loan installments, your journal to a colour puzzle.</span></p>
       </div>
-    </div>
-  </section>
 
-  <!-- BenimKredim: Google Play'de yayında -->
-  <section id="benim-kredim" style="padding-top:0">
-    <div class="wrap">
-      <div class="feature bk reveal">
-        <div>
-          <img class="appicon" src="assets/bk-icon.png" alt="">
-          <span class="badge live"><span data-lang="tr">Google Play’de yayında</span><span data-lang="en">Live on Google Play</span></span>
-          <h3><span class="bkname">Benim Kredim</span></h3>
-          <p class="tag">
-            <span data-lang="tr">Bankalardan almış olduğunuz kredileri kendiniz kaydedin, taksitlerinizi tek ekranda takip edin. Tamamen çevrimdışı; verileriniz telefonunuzda kalır.</span>
-            <span data-lang="en">Record the loans you already have and track every installment on one screen. Fully offline; your data stays on your phone.</span>
-          </p>
-          <div class="trust">
-            <h4><span data-lang="tr">Verileriniz sadece sizin 🔐</span><span data-lang="en">Your data is yours alone 🔐</span></h4>
-            <p><span data-lang="tr">Benim Kredim, borç bilgileri gibi en özel verileriniz için tasarlandı: hiçbir şey telefonunuzdan çıkmaz. Ne biz görürüz, ne başkası.</span>
-              <span data-lang="en">Benim Kredim is built for your most private data: nothing ever leaves your phone. Not us, not anyone.</span></p>
-            <div class="tchips">
-              <span class="t">✈️ <span data-lang="tr">%100 çevrimdışı</span><span data-lang="en">100% offline</span></span>
-              <span class="t">📱 <span data-lang="tr">Veriler yalnızca telefonunuzda</span><span data-lang="en">Data stays on your phone</span></span>
-              <span class="t">👤 <span data-lang="tr">Hesap yok, kayıt yok</span><span data-lang="en">No account, no sign-up</span></span>
-              <span class="t">🚫 <span data-lang="tr">Reklam yok</span><span data-lang="en">No ads</span></span>
-              <span class="t">🕵️ <span data-lang="tr">Takip ve analitik yok</span><span data-lang="en">No tracking or analytics</span></span>
-              <span class="t">🤝 <span data-lang="tr">Kimseyle paylaşılmaz</span><span data-lang="en">Never shared</span></span>
-              <span class="t">🌐 <span data-lang="tr">İnternet izni bile yok</span><span data-lang="en">Not even internet permission</span></span>
+      <div class="story" data-active="pk">
+        <div class="chapters">
+
+          <!-- 01 Pati Karnem -->
+          <article class="chap pk on" id="pati-karnem" data-app="pk">
+            <div class="chap-in">
+              <div class="meta"><span class="no"><b>01</b> / 04</span><span class="badge"><span data-lang="tr">Google Play’de</span><span data-lang="en">On Google Play</span></span></div>
+              <div class="name"><img src="assets/pati-icon.svg" alt=""><h3>Pati Karnem</h3></div>
+              <p class="tag"><span data-lang="tr">Dostunuzun <em>dijital sağlık karnesi.</em> Aşılar, ilaçlar, veteriner ziyaretleri; hiçbir tarihi kaçırmayın.</span>
+                <span data-lang="en">Your pet’s <em>digital health card.</em> Vaccines, medications, vet visits; never miss a date.</span></p>
+              <div class="mvis" aria-hidden="true">
+                <div class="card"><img src="assets/pati-karne.jpg" alt="" loading="lazy"></div>
+                <div class="ph"><span class="isl"></span><div class="scr"><img src="assets/pati-home.jpg?v=2" alt="" loading="lazy"></div></div>
+              </div>
+              <ul class="flist">
+                <li><svg class="ic"><use href="#i-bell"/></svg><span data-lang="tr">Aşı ve ilaç takibi, zamanında hatırlatma</span><span data-lang="en">Vaccine &amp; medication tracking with reminders</span></li>
+                <li><svg class="ic"><use href="#i-file"/></svg><span data-lang="tr">Tek dokunuşla PDF sağlık karnesi</span><span data-lang="en">One-tap PDF health card</span></li>
+                <li><svg class="ic"><use href="#i-pin"/></svg><span data-lang="tr">Yakındaki veterinerler haritada</span><span data-lang="en">Nearby vets on the map</span></li>
+                <li><svg class="ic"><use href="#i-trend"/></svg><span data-lang="tr">Kilo grafiği, harcama takibi ve fotoğraf galerisi</span><span data-lang="en">Weight chart, spending and a photo gallery</span></li>
+              </ul>
+              <div class="actions">
+                <a class="btn app" href="https://play.google.com/store/apps/details?id=com.flyscripts.patikarnem" target="_blank" rel="noopener"><svg class="ic play"><use href="#i-play"/></svg><span data-lang="tr">Google Play’de aç</span><span data-lang="en">Get it on Google Play</span></a>
+                <a class="textlink" href="patikarnem/"><span data-lang="tr">Uygulama sayfası</span><span data-lang="en">App page</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02 Benim Kredim -->
+          <article class="chap bk" id="benim-kredim" data-app="bk">
+            <div class="chap-in">
+              <div class="meta"><span class="no"><b>02</b> / 04</span><span class="badge"><span data-lang="tr">Google Play’de</span><span data-lang="en">On Google Play</span></span></div>
+              <div class="name"><img src="assets/bk-icon.png" alt=""><h3>Benim Kredim</h3></div>
+              <p class="tag"><span data-lang="tr">Bankalardan aldığınız kredileri kaydedin, tüm taksitleri tek ekranda görün. <em>Tamamen çevrimdışı;</em> verileriniz telefonunuzdan çıkmaz.</span>
+                <span data-lang="en">Record the loans you have and see every installment on one screen. <em>Fully offline;</em> your data never leaves your phone.</span></p>
+              <div class="mvis" aria-hidden="true">
+                <div class="ph"><span class="isl"></span><div class="scr"><img data-lang="tr" src="assets/bk-tr-02.jpg" alt="" loading="lazy"><img data-lang="en" src="assets/bk-en-02.jpg" alt="" loading="lazy"></div></div>
+                <div class="ph"><span class="isl"></span><div class="scr"><img data-lang="tr" src="assets/bk-tr-01.jpg" alt="" loading="lazy"><img data-lang="en" src="assets/bk-en-01.jpg" alt="" loading="lazy"></div></div>
+              </div>
+              <ul class="flist">
+                <li><svg class="ic"><use href="#i-cal"/></svg><span data-lang="tr">Ödeme planı, taksit takvimi ve hatırlatmalar</span><span data-lang="en">Payment plan, installment calendar &amp; reminders</span></li>
+                <li><svg class="ic"><use href="#i-calc"/></svg><span data-lang="tr">Erken kapama ve ara ödeme tahmini</span><span data-lang="en">Early payoff &amp; prepayment estimates</span></li>
+                <li><svg class="ic"><use href="#i-bars"/></svg><span data-lang="tr">Raporlar, “Bu Ay” özeti, farklı para birimleri</span><span data-lang="en">Reports, “This Month” summary, multiple currencies</span></li>
+                <li class="priv"><svg class="ic"><use href="#i-shield"/></svg><span data-lang="tr">Hesap yok · reklam yok · takip yok · internet izni bile yok</span><span data-lang="en">No account · no ads · no tracking · not even internet access</span></li>
+              </ul>
+              <div class="actions">
+                <a class="btn app" href="https://play.google.com/store/apps/details?id=com.benimkredim.kredi_takip" target="_blank" rel="noopener"><svg class="ic play"><use href="#i-play"/></svg><span data-lang="tr">Google Play’de aç</span><span data-lang="en">Get it on Google Play</span></a>
+                <a class="textlink" href="benimkredim/"><span data-lang="tr">Uygulama sayfası</span><span data-lang="en">App page</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+              </div>
+              <p class="fine"><span data-lang="tr">Benim Kredim bir takip uygulamasıdır; kredi vermez, aracılık yapmaz, ödeme işlemez. Hesaplamalar girdiğiniz bilgilere göre tahminidir.</span>
+                <span data-lang="en">Benim Kredim is a tracking app; it does not provide or broker loans or process payments. Calculations are estimates based on what you enter.</span></p>
+            </div>
+          </article>
+
+          <!-- 03 DayMosaic -->
+          <article class="chap dm" id="daymosaic" data-app="dm">
+            <div class="chap-in">
+              <div class="meta"><span class="no"><b>03</b> / 04</span><span class="badge"><span data-lang="tr">Google Play’de</span><span data-lang="en">On Google Play</span></span></div>
+              <div class="name"><img src="assets/dm-icon.png" alt=""><h3>DayMosaic</h3></div>
+              <p class="tag"><span data-lang="tr">Tek satır günlük. Her gün bir satır yaz, nasıl hissettiğini bir renkle işaretle; <em>yılın renkli bir mozaiğe dönüşsün.</em></span>
+                <span data-lang="en">A one-line journal. Write one line a day, mark how it felt with a colour, and <em>watch your year become a mosaic.</em></span></p>
+              <div class="mvis" aria-hidden="true">
+                <div class="ph"><span class="isl"></span><div class="scr"><img data-lang="tr" src="assets/dm-mosaic-tr.jpg" alt="" loading="lazy"><img data-lang="en" src="assets/dm-mosaic-en.jpg" alt="" loading="lazy"></div></div>
+                <div class="ph"><span class="isl"></span><div class="scr"><img data-lang="tr" src="assets/dm-today-tr.jpg" alt="" loading="lazy"><img data-lang="en" src="assets/dm-today-en.jpg" alt="" loading="lazy"></div></div>
+              </div>
+              <ul class="flist">
+                <li><svg class="ic"><use href="#i-pen"/></svg><span data-lang="tr">Her gün tek satır, saniyeler içinde</span><span data-lang="en">One line a day, in seconds</span></li>
+                <li><svg class="ic"><use href="#i-palette"/></svg><span data-lang="tr">Duygunu seç ya da kendi hissini ekle</span><span data-lang="en">Pick a feeling or add your own</span></li>
+                <li><svg class="ic"><use href="#i-clock"/></svg><span data-lang="tr">“Geçmişte bugün” kartları, duygu raporu ve seri</span><span data-lang="en">“On this day” cards, mood report &amp; streaks</span></li>
+                <li class="priv"><svg class="ic"><use href="#i-shield"/></svg><span data-lang="tr">Yalnızca telefonunda · hesap yok · PIN ve parmak izi kilidi</span><span data-lang="en">Stays on your phone · no account · PIN &amp; fingerprint lock</span></li>
+              </ul>
+              <div class="actions">
+                <a class="btn app" href="https://play.google.com/store/apps/details?id=com.flyscripts.daymosaic" target="_blank" rel="noopener"><svg class="ic play"><use href="#i-play"/></svg><span data-lang="tr">Google Play’de aç</span><span data-lang="en">Get it on Google Play</span></a>
+                <a class="textlink" href="daymosaic/"><span data-lang="tr">Uygulama sayfası</span><span data-lang="en">App page</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+              </div>
+              <p class="fine"><span data-lang="tr">DayMosaic kişisel bir günlüktür; tıbbi ya da psikolojik değerlendirme sunmaz.</span>
+                <span data-lang="en">DayMosaic is a personal journal; it does not provide medical or psychological assessment.</span></p>
+            </div>
+          </article>
+
+          <!-- 04 Tint Alchemist -->
+          <article class="chap ta" id="tint-alchemist" data-app="ta">
+            <div class="chap-in">
+              <div class="meta"><span class="no"><b>04</b> / 04</span><span class="badge soon"><span data-lang="tr">Yakında</span><span data-lang="en">Coming soon</span></span></div>
+              <div class="name"><img src="assets/ta-icon.png" alt=""><h3>Tint Alchemist</h3></div>
+              <p class="tag"><span data-lang="tr">Renk karıştırma bulmacası. Damla damla boya dök, oranı tuttur, <em>hedef rengi yakala.</em> Simyacı ol.</span>
+                <span data-lang="en">A colour mixing puzzle. Drip paint drop by drop, find the ratio, <em>catch the target colour.</em> Become an alchemist.</span></p>
+              <div class="mvis" aria-hidden="true">
+                <div class="ph"><span class="isl"></span><div class="scr"><img data-lang="tr" src="assets/ta-home-tr.jpg" alt="" loading="lazy"><img data-lang="en" src="assets/ta-home-en.jpg" alt="" loading="lazy"></div></div>
+                <div class="ph"><span class="isl"></span><div class="scr"><img data-lang="tr" src="assets/ta-game-tr.jpg" alt="" loading="lazy"><img data-lang="en" src="assets/ta-game-en.jpg" alt="" loading="lazy"></div></div>
+              </div>
+              <ul class="flist">
+                <li><svg class="ic"><use href="#i-flask"/></svg><span data-lang="tr">Basılı tut, dök; önemli olan miktar değil oran</span><span data-lang="en">Hold to pour; the ratio counts, not the amount</span></li>
+                <li><svg class="ic"><use href="#i-inf"/></svg><span data-lang="tr">Sınırsız seviye, kolaydan zora bölümler</span><span data-lang="en">Endless levels, chapters from easy to hard</span></li>
+                <li><svg class="ic"><use href="#i-timer"/></svg><span data-lang="tr">Altın bant, en az miktar ve süreli seviyeler</span><span data-lang="en">Gold bands, minimum amounts and timed levels</span></li>
+                <li><svg class="ic"><use href="#i-gem"/></svg><span data-lang="tr">Günlük joker, yıldızlar ve rütbeler</span><span data-lang="en">Daily joker, stars and ranks</span></li>
+              </ul>
+              <div class="actions">
+                <a class="btn line" href="tintalchemist/"><span data-lang="tr">Uygulama sayfası</span><span data-lang="en">App page</span><svg class="ic arrow"><use href="#i-arrow"/></svg></a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Yapışkan sahne -->
+        <div class="stage-col" aria-hidden="true">
+          <div class="stage">
+            <div class="glow pk"></div><div class="glow bk"></div><div class="glow dm"></div><div class="glow ta"></div>
+            <div class="frame"></div>
+
+            <div class="set pk">
+              <div class="card second"><img src="assets/pati-karne.jpg" alt="" loading="lazy"></div>
+              <div class="ph main"><span class="isl"></span><div class="scr"><img src="assets/pati-home.jpg?v=2" alt="" loading="lazy"></div></div>
+              <div class="chip c1"><span class="ci"><svg class="ic"><use href="#i-pill"/></svg></span><span data-lang="tr">Vitamin · Bugün</span><span data-lang="en">Vitamin · Today</span></div>
+              <div class="chip c2"><span class="ci"><svg class="ic"><use href="#i-check-c"/></svg></span><span data-lang="tr">Kaydedildi!</span><span data-lang="en">Saved!</span></div>
+            </div>
+            <div class="set bk">
+              <div class="ph second"><span class="isl"></span><div class="scr"><img data-lang="tr" src="assets/bk-tr-02.jpg" alt="" loading="lazy"><img data-lang="en" src="assets/bk-en-02.jpg" alt="" loading="lazy"></div></div>
+              <div class="ph main"><span class="isl"></span><div class="scr"><img data-lang="tr" src="assets/bk-tr-01.jpg" alt="" loading="lazy"><img data-lang="en" src="assets/bk-en-01.jpg" alt="" loading="lazy"></div></div>
+              <div class="chip c1"><span class="ci"><svg class="ic"><use href="#i-bell"/></svg></span><span data-lang="tr">Yaklaşan taksit · 3 gün</span><span data-lang="en">Installment due · 3 days</span></div>
+              <div class="chip c2"><span class="ci"><svg class="ic"><use href="#i-bars"/></svg></span><span data-lang="tr">Raporlar</span><span data-lang="en">Reports</span></div>
+            </div>
+            <div class="set dm">
+              <div class="ph second"><span class="isl"></span><div class="scr"><img data-lang="tr" src="assets/dm-mosaic-tr.jpg" alt="" loading="lazy"><img data-lang="en" src="assets/dm-mosaic-en.jpg" alt="" loading="lazy"></div></div>
+              <div class="ph main"><span class="isl"></span><div class="scr"><img data-lang="tr" src="assets/dm-today-tr.jpg" alt="" loading="lazy"><img data-lang="en" src="assets/dm-today-en.jpg" alt="" loading="lazy"></div></div>
+              <div class="chip c1"><span class="ci"><svg class="ic"><use href="#i-flame"/></svg></span><span data-lang="tr">12 gün seri</span><span data-lang="en">12-day streak</span></div>
+              <div class="chip c2"><span class="ci"><svg class="ic"><use href="#i-grid"/></svg></span><span data-lang="tr">Yılın mozaiği</span><span data-lang="en">Your year in colour</span></div>
+            </div>
+            <div class="set ta">
+              <div class="ph second"><span class="isl"></span><div class="scr"><img data-lang="tr" src="assets/ta-home-tr.jpg" alt="" loading="lazy"><img data-lang="en" src="assets/ta-home-en.jpg" alt="" loading="lazy"></div></div>
+              <div class="ph main"><span class="isl"></span><div class="scr"><img data-lang="tr" src="assets/ta-game-tr.jpg" alt="" loading="lazy"><img data-lang="en" src="assets/ta-game-en.jpg" alt="" loading="lazy"></div></div>
+              <div class="chip c1"><span class="ci"><svg class="ic"><use href="#i-target"/></svg></span><span data-lang="tr">%98 · ★★★</span><span data-lang="en">98% · ★★★</span></div>
+              <div class="chip c2"><span class="ci"><svg class="ic"><use href="#i-gem"/></svg></span><span data-lang="tr">Günün jokeri</span><span data-lang="en">Daily joker</span></div>
+            </div>
+
+            <div class="snav">
+              <button data-go="pk" title="Pati Karnem"><img src="assets/pati-icon.svg" alt=""></button>
+              <button data-go="bk" title="Benim Kredim"><img src="assets/bk-icon.png" alt=""></button>
+              <button data-go="dm" title="DayMosaic"><img src="assets/dm-icon.png" alt=""></button>
+              <button data-go="ta" title="Tint Alchemist"><img src="assets/ta-icon.png" alt=""></button>
             </div>
           </div>
-          <ul class="perks">
-            <li><i style="background:rgba(20,184,166,.18)">📅</i><span><span data-lang="tr">Ödeme planı ve taksit takvimi</span><span data-lang="en">Payment schedule &amp; installment calendar</span></span></li>
-            <li><i style="background:rgba(255,182,39,.18)">🔔</i><span><span data-lang="tr">Yaklaşan taksit hatırlatmaları</span><span data-lang="en">Upcoming installment reminders</span></span></li>
-            <li><i style="background:rgba(76,141,255,.18)">📊</i><span><span data-lang="tr">Raporlar ve “Bu Ay” özeti</span><span data-lang="en">Reports and a “This Month” summary</span></span></li>
-            <li><i style="background:rgba(139,92,246,.18)">🧮</i><span><span data-lang="tr">Erken kapama ve ara ödeme tahmini</span><span data-lang="en">Early payoff &amp; prepayment estimates</span></span></li>
-            <li><i style="background:rgba(255,107,139,.18)">💱</i><span><span data-lang="tr">Farklı para birimlerinde takip</span><span data-lang="en">Tracking in multiple currencies</span></span></li>
-            <li><i style="background:rgba(255,255,255,.08)">🔒</i><span><span data-lang="tr">Yedekleme ve isteğe bağlı uygulama kilidi</span><span data-lang="en">Backups and optional app lock</span></span></li>
+        </div>
+      </div>
+
+      <div class="next rv">
+        <span class="ib"><svg class="ic"><use href="#i-spark"/></svg></span>
+        <div><b><span data-lang="tr">Sıradaki proje atölyede</span><span data-lang="en">The next one is in the workshop</span></b>
+          <span><span data-lang="tr">Fikir defterimiz dolu; yenisi hazırlanıyor.</span><span data-lang="en">Our idea book is full; something new is on the way.</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ YAKLAŞIM ============ -->
+  <section id="yaklasim" style="padding-top:60px">
+    <div class="wrap">
+      <div class="shead">
+        <div class="rv">
+          <span class="label"><i></i><span data-lang="tr">Yaklaşım</span><span data-lang="en">Approach</span></span>
+          <h2><span data-lang="tr">Kaliteden ödün<br>vermek yok.</span><span data-lang="en">No compromise<br>on quality.</span></h2>
+        </div>
+        <p class="rv" style="--d:.1s"><span data-lang="tr">Her uygulamayı baştan sona kendimiz tasarlıyor, yazıyor ve her sürümde biraz daha iyileştiriyoruz.</span>
+          <span data-lang="en">We design and build every app ourselves, end to end, and make it a little better with every release.</span></p>
+      </div>
+
+      <div class="bento">
+        <div class="tile t-priv rv">
+          <span class="tl"><span data-lang="tr">Gizlilik</span><span data-lang="en">Privacy</span></span>
+          <h3><span data-lang="tr">Verileriniz sizde kalır.</span><span data-lang="en">Your data stays yours.</span></h3>
+          <p><span data-lang="tr">Yalnızca gereken veriyi topluyor, bunu açıkça anlatıyoruz. Uygulamalarımızın çoğu hesap bile istemez.</span>
+            <span data-lang="en">We collect only what’s needed and explain it clearly. Most of our apps don’t even ask for an account.</span></p>
+          <ul class="plist">
+            <li><img src="assets/bk-icon.png" alt=""><div><b>Benim Kredim</b><span data-lang="tr">İnternet izni bile yok; her şey telefonunuzda.</span><span data-lang="en">No internet permission at all; everything stays on your phone.</span></div><span class="ok"><svg class="ic"><use href="#i-check"/></svg></span></li>
+            <li><img src="assets/dm-icon.png" alt=""><div><b>DayMosaic</b><span data-lang="tr">Hesap yok, takip yok; günlüğünüz yalnızca sizde.</span><span data-lang="en">No account, no tracking; your journal is yours alone.</span></div><span class="ok"><svg class="ic"><use href="#i-check"/></svg></span></li>
+            <li><img src="assets/pati-icon.svg" alt=""><div><b>Pati Karnem</b><span data-lang="tr">Hesabınızı ve tüm verilerinizi dilediğiniz an silin.</span><span data-lang="en">Delete your account and all your data whenever you like.</span></div><span class="ok"><svg class="ic"><use href="#i-check"/></svg></span></li>
+            <li><img src="assets/ta-icon.png" alt=""><div><b>Tint Alchemist</b><span data-lang="tr">Hesapsız oynanır; bulut yedeği isteğe bağlı.</span><span data-lang="en">Play without an account; cloud backup is optional.</span></div><span class="ok"><svg class="ic"><use href="#i-check"/></svg></span></li>
           </ul>
-          <div class="whatsnew">
-            <b><span data-lang="tr">✨ Yeni sürümde</span><span data-lang="en">✨ New in this version</span></b>
-            <ul data-lang="tr">
-              <li>Erken kapama ve ara ödeme hesabı: tahmini tasarrufu görün, ödemenizi kaydedin</li>
-              <li>Taksit takvimi ve “Bu Ay” özeti</li>
-              <li>Taksit tutarlarını tek tek düzenleme</li>
-              <li>Yedeği Drive, e-posta ya da mesajla paylaşma ve yedek hatırlatması</li>
-              <li>İsteğe bağlı uygulama kilidi (parmak izi / ekran kilidi)</li>
-            </ul>
-            <ul data-lang="en">
-              <li>Early payoff &amp; prepayment estimates: see the estimated savings and record your payment</li>
-              <li>Installment calendar and a “This Month” summary</li>
-              <li>Edit installment amounts one by one</li>
-              <li>Share backups via Drive, email or messages, plus backup reminders</li>
-              <li>Optional app lock (fingerprint / screen lock)</li>
-            </ul>
-          </div>
-          <p class="note"><span data-lang="tr">Benim Kredim bir takip uygulamasıdır; kredi vermez, aracılık yapmaz, ödeme işlemez. Hesaplamalar girdiğiniz bilgilere göre tahminidir.</span>
-            <span data-lang="en">Benim Kredim is a tracking app; it does not provide loans, broker them or process payments. Calculations are estimates based on what you enter.</span></p>
-          <div class="links-row">
-            <a class="btn teal" href="https://play.google.com/store/apps/details?id=com.benimkredim.kredi_takip" target="_blank" rel="noopener">
-              ▶ <span data-lang="tr">Google Play’de aç</span><span data-lang="en">Open on Google Play</span></a>
-            <a href="benimkredim/gizlilik.html"><span class="i">🔒</span><span data-lang="tr">Gizlilik Politikası</span><span data-lang="en">Privacy Policy</span></a>
-            <a href="benimkredim/veri-silme.html"><span class="i">🗑️</span><span data-lang="tr">Veri silme</span><span data-lang="en">Data deletion</span></a>
-            <a href="benimkredim/"><span class="i">📖</span><span data-lang="tr">Uygulama sayfası</span><span data-lang="en">App page</span></a>
-          </div>
         </div>
-        <div class="bkshots" aria-hidden="true">
-          <div class="phone bkphone b2"><div class="notch"></div><div class="screen">
-            <img data-lang="tr" src="assets/bk-tr-02.jpg" alt=""><img data-lang="en" src="assets/bk-en-02.jpg" alt=""></div></div>
-          <div class="phone bkphone b1"><div class="notch"></div><div class="screen">
-            <img data-lang="tr" src="assets/bk-tr-01.jpg" alt=""><img data-lang="en" src="assets/bk-en-01.jpg" alt=""></div></div>
-          <div class="chip c3">🔔 <span data-lang="tr">Yaklaşan taksit · 3 gün</span><span data-lang="en">Upcoming installment · 3 days</span></div>
-          <div class="chip c4">📊 <span data-lang="tr">Raporlar</span><span data-lang="en">Reports</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- DayMosaic: tek satır günlük -->
-  <section id="daymosaic" style="padding-top:0">
-    <div class="wrap">
-      <div class="feature dm reveal">
-        <div>
-          <img class="appicon" src="assets/dm-icon.png" alt="" style="box-shadow:0 12px 30px rgba(124,108,242,.45)">
-          <span class="badge live"><span data-lang="tr">Google Play’de yayında</span><span data-lang="en">Live on Google Play</span></span>
-          <h3><span class="dmname">DayMosaic</span></h3>
-          <p class="tag">
-            <span data-lang="tr">Tek satır günlük. Her gün bir satır yaz, nasıl hissettiğini bir renkle işaretle; yıl, renkli bir mozaiğe dönüşsün.</span>
-            <span data-lang="en">A one-line journal. Write one line a day, mark how it felt with a colour, and watch your year become a colourful mosaic.</span>
-          </p>
-          <div class="mosaic-row" aria-hidden="true">
-            <i style="background:#F7B84B"></i><i style="background:#F7818F"></i><i style="background:#E987B4"></i><i style="background:#93C97F"></i><i style="background:#5CC6B5"></i><i style="background:#9C93DB"></i><i style="background:#7FA9E6"></i><i style="background:#B887D1"></i><i style="background:#D9705A"></i>
+        <div class="tile t-mosaic rv" style="--d:.08s">
+          <span class="tl"><span data-lang="tr">Tasarım</span><span data-lang="en">Design</span></span>
+          <h3><span data-lang="tr">Önce tasarım.</span><span data-lang="en">Design comes first.</span></h3>
+          <p><span data-lang="tr">Renkli, akıcı ve kullanması keyifli arayüzler.</span><span data-lang="en">Colourful, fluid interfaces that are a joy to use.</span></p>
+          <div class="mos" aria-hidden="true"></div>
+        </div>
+
+        <div class="tile t-stat rv" style="--d:.16s">
+          <span class="tl"><span data-lang="tr">Atölye</span><span data-lang="en">Studio</span></span>
+          <div class="stat" style="margin-top:22px">
+            <span class="big">3</span>
+            <div class="txt"><b><span data-lang="tr">uygulama Google Play’de yayında</span><span data-lang="en">apps live on Google Play</span></b>
+              <span><span data-lang="tr">Dördüncüsü, Tint Alchemist, yolda.</span><span data-lang="en">The fourth, Tint Alchemist, is on its way.</span></span></div>
           </div>
-          <div class="trust">
-            <h4><span data-lang="tr">Günlüğün yalnızca senin 🔐</span><span data-lang="en">Your journal is yours alone 🔐</span></h4>
-            <p><span data-lang="tr">Günlük en özel veridir. DayMosaic’te yazdıkların yalnızca telefonunda kalır; ne biz görürüz, ne başkası.</span>
-              <span data-lang="en">A journal is the most private data there is. In DayMosaic what you write stays on your phone; not us, not anyone.</span></p>
-            <div class="tchips">
-              <span class="t">📱 <span data-lang="tr">Veriler yalnızca telefonunda</span><span data-lang="en">Data stays on your phone</span></span>
-              <span class="t">👤 <span data-lang="tr">Hesap yok, kayıt yok</span><span data-lang="en">No account, no sign-up</span></span>
-              <span class="t">🕵️ <span data-lang="tr">Takip ve analitik yok</span><span data-lang="en">No tracking or analytics</span></span>
-              <span class="t">🔒 <span data-lang="tr">İsteğe bağlı PIN ve parmak izi kilidi</span><span data-lang="en">Optional PIN &amp; fingerprint lock</span></span>
-            </div>
-          </div>
-          <ul class="perks">
-            <li><i style="background:rgba(124,108,242,.18)">✍️</i><span><span data-lang="tr">Her gün tek satır, saniyeler içinde</span><span data-lang="en">One line a day, in seconds</span></span></li>
-            <li><i style="background:rgba(242,138,176,.18)">🎨</i><span><span data-lang="tr">Duygunu seç ya da kendi hissini ekle</span><span data-lang="en">Pick a feeling or add your own</span></span></li>
-            <li><i style="background:rgba(255,182,39,.18)">⏳</i><span><span data-lang="tr">“Geçmişte bugün” kartları</span><span data-lang="en">“On this day” cards</span></span></li>
-            <li><i style="background:rgba(20,184,166,.18)">🧩</i><span><span data-lang="tr">Yılın renkli mozaiği</span><span data-lang="en">Your year as a colour mosaic</span></span></li>
-            <li><i style="background:rgba(76,141,255,.18)">📊</i><span><span data-lang="tr">Duygu raporu: hangi histe kaç gün</span><span data-lang="en">Mood report: days per feeling</span></span></li>
-            <li><i style="background:rgba(255,107,139,.18)">🔔</i><span><span data-lang="tr">Günlük hatırlatma ve seri</span><span data-lang="en">Daily reminder &amp; streak</span></span></li>
-            <li><i style="background:rgba(255,255,255,.08)">💾</i><span><span data-lang="tr">İsteğe bağlı şifreli yedek</span><span data-lang="en">Optional encrypted backup</span></span></li>
+          <div class="stat-icons"><img src="assets/pati-icon.svg" alt=""><img src="assets/bk-icon.png" alt=""><img src="assets/dm-icon.png" alt=""><img class="soon" src="assets/ta-icon.png" alt=""></div>
+        </div>
+
+        <div class="tile t-log rv">
+          <span class="tl"><span data-lang="tr">Sürekli gelişim</span><span data-lang="en">Always improving</span></span>
+          <h3><span data-lang="tr">Her sürümde biraz daha iyi.</span><span data-lang="en">A little better with every release.</span></h3>
+          <div class="log-head"><img src="assets/bk-icon.png" alt=""><span data-lang="tr">Benim Kredim · son sürümde</span><span data-lang="en">Benim Kredim · in the latest version</span></div>
+          <ul class="log" data-lang="tr">
+            <li>Erken kapama ve ara ödeme hesabı</li>
+            <li>Taksit takvimi ve “Bu Ay” özeti</li>
+            <li>Yedeği Drive, e-posta ya da mesajla paylaşma</li>
+            <li>İsteğe bağlı uygulama kilidi</li>
           </ul>
-          <p class="note"><span data-lang="tr">DayMosaic kişisel bir günlüktür; tıbbi ya da psikolojik değerlendirme sunmaz.</span>
-            <span data-lang="en">DayMosaic is a personal journal; it does not provide medical or psychological assessment.</span></p>
-          <div class="links-row">
-            <a class="btn dmb" href="https://play.google.com/store/apps/details?id=com.flyscripts.daymosaic" target="_blank" rel="noopener">
-              ▶ <span data-lang="tr">Google Play’de aç</span><span data-lang="en">Open on Google Play</span></a>
-            <a href="daymosaic/gizlilik.html"><span class="i">🔒</span><span data-lang="tr">Gizlilik Politikası</span><span data-lang="en">Privacy Policy</span></a>
-            <a href="daymosaic/"><span class="i">📖</span><span data-lang="tr">Uygulama sayfası</span><span data-lang="en">App page</span></a>
-          </div>
-        </div>
-        <div class="bkshots dmshots" aria-hidden="true">
-          <div class="phone bkphone b2"><div class="notch"></div><div class="screen">
-            <img data-lang="tr" src="assets/dm-mosaic-tr.jpg" alt=""><img data-lang="en" src="assets/dm-mosaic-en.jpg" alt=""></div></div>
-          <div class="phone bkphone b1"><div class="notch"></div><div class="screen">
-            <img data-lang="tr" src="assets/dm-today-tr.jpg" alt=""><img data-lang="en" src="assets/dm-today-en.jpg" alt=""></div></div>
-          <div class="chip c3">🔥 <span data-lang="tr">12 gün seri</span><span data-lang="en">12-day streak</span></div>
-          <div class="chip c4">🧩 <span data-lang="tr">Yılın mozaiği</span><span data-lang="en">Your year in colour</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Tint Alchemist: renk karıştırma bulmacası -->
-  <section id="tint-alchemist" style="padding-top:0">
-    <div class="wrap">
-      <div class="feature reveal">
-        <div>
-          <img class="appicon" src="assets/ta-icon.png" alt="" style="box-shadow:0 12px 30px rgba(231,178,76,.4)">
-          <span class="badge"><span data-lang="tr">Yakında Google Play’de</span><span data-lang="en">Coming soon to Google Play</span></span>
-          <h3>Tint Alchemist</h3>
-          <p class="tag">
-            <span data-lang="tr">Renk karıştırma bulmacası. Damla damla boya dök, oranı tuttur, hedef rengi yakala. Simyacı ol.</span>
-            <span data-lang="en">A colour mixing puzzle. Drip paint drop by drop, find the ratio, catch the target colour. Become an alchemist.</span>
-          </p>
-          <ul class="perks">
-            <li><i style="background:rgba(231,178,76,.18)">🧪</i><span><span data-lang="tr">Basılı tut, dök; önemli olan miktar değil oran</span><span data-lang="en">Hold to pour; the ratio counts, not the amount</span></span></li>
-            <li><i style="background:rgba(229,103,75,.18)">💧</i><span><span data-lang="tr">Dökülen geri alınmaz: oranı diğer renklerle dengele</span><span data-lang="en">No undo: balance the ratio with the other colours</span></span></li>
-            <li><i style="background:rgba(142,107,216,.18)">♾️</i><span><span data-lang="tr">Sınırsız seviye, kolaydan zora bölümler</span><span data-lang="en">Endless levels, chapters from easy to hard</span></span></li>
-            <li><i style="background:rgba(63,182,168,.18)">⏱️</i><span><span data-lang="tr">Altın bant, en az miktar ve süreli seviyeler</span><span data-lang="en">Gold bands, minimum amounts and timed levels</span></span></li>
-            <li><i style="background:rgba(76,141,255,.18)">💎</i><span><span data-lang="tr">Günlük joker, yıldızlar ve rütbeler</span><span data-lang="en">Daily joker, stars and ranks</span></span></li>
-            <li><i style="background:rgba(255,255,255,.08)">☁️</i><span><span data-lang="tr">Hesapsız oynanır; istersen buluta yedekle</span><span data-lang="en">Play without an account; back up to the cloud if you like</span></span></li>
+          <ul class="log" data-lang="en">
+            <li>Early payoff &amp; prepayment estimates</li>
+            <li>Installment calendar and a “This Month” summary</li>
+            <li>Share backups via Drive, email or messages</li>
+            <li>Optional app lock</li>
           </ul>
-          <div class="links-row">
-            <a href="tintalchemist/gizlilik.html"><span class="i">🔒</span><span data-lang="tr">Gizlilik Politikası</span><span data-lang="en">Privacy Policy</span></a>
-            <a href="tintalchemist/hesap-silme.html"><span class="i">🗑️</span><span data-lang="tr">Hesap ve veri silme</span><span data-lang="en">Account &amp; data deletion</span></a>
-            <a href="tintalchemist/"><span class="i">📖</span><span data-lang="tr">Uygulama sayfası</span><span data-lang="en">App page</span></a>
+        </div>
+
+        <div class="tile t-mix rv" style="--d:.08s">
+          <span class="tl"><span data-lang="tr">Ayrıntı</span><span data-lang="en">Detail</span></span>
+          <h3><span data-lang="tr">Ayrıntıya takıntılıyız.</span><span data-lang="en">Obsessed with the details.</span></h3>
+          <p><span data-lang="tr">Renkler, animasyonlar, boşluklar; her ekranı defalarca elden geçiriyoruz.</span><span data-lang="en">Colours, motion, spacing; we go over every screen again and again.</span></p>
+          <div class="mix" aria-hidden="true">
+            <div class="drops"><i></i><i></i><i></i></div>
+            <span class="eq">→</span>
+            <span class="pot"></span>
+            <span class="pct">98%<small><span data-lang="tr">eşleşme</span><span data-lang="en">match</span></small></span>
           </div>
         </div>
-        <div class="bkshots tashots" aria-hidden="true">
-          <div class="phone bkphone b2"><div class="notch"></div><div class="screen">
-            <img data-lang="tr" src="assets/ta-home-tr.jpg" alt=""><img data-lang="en" src="assets/ta-home-en.jpg" alt=""></div></div>
-          <div class="phone bkphone b1"><div class="notch"></div><div class="screen">
-            <img data-lang="tr" src="assets/ta-game-tr.jpg" alt=""><img data-lang="en" src="assets/ta-game-en.jpg" alt=""></div></div>
-          <div class="chip c3">🎯 <span data-lang="tr">%98 · ★★★</span><span data-lang="en">98% · ★★★</span></div>
-          <div class="chip c4">💎 <span data-lang="tr">Günün jokeri</span><span data-lang="en">Daily joker</span></div>
-        </div>
       </div>
     </div>
   </section>
 
-  <!-- Projeler -->
-  <section id="projeler">
+  <!-- ============ İLETİŞİM ============ -->
+  <section class="contact" id="iletisim">
     <div class="wrap">
-      <div class="reveal">
-        <div class="kicker"><span data-lang="tr">Projelerimiz</span><span data-lang="en">Our projects</span></div>
-        <h2><span data-lang="tr">Atölyeden çıkanlar</span><span data-lang="en">Fresh from the studio</span></h2>
-        <p class="sub"><span data-lang="tr">Her uygulamayı küçük bir sorunu güzelce çözmek için yapıyoruz. Yenileri yolda.</span>
-          <span data-lang="en">We build each app to solve a small problem beautifully. More are on the way.</span></p>
-      </div>
-      <div class="grid">
-        <div class="proj reveal">
-          <div class="ico" style="background:linear-gradient(135deg,#FF9A8B,#FF5E8A)">🐾</div>
-          <h4>Pati Karnem</h4>
-          <p><span data-lang="tr">Evcil dostlarınız için aşı, ilaç, veteriner ve harcama takibi. Google Play’de yayında.</span><span data-lang="en">Vaccine, medication, vet and spending tracker for your pets. Live on Google Play.</span></p>
-          <a class="more grad" href="#pati-karnem"><span data-lang="tr">İncele →</span><span data-lang="en">Explore →</span></a>
-        </div>
-        <div class="proj reveal">
-          <img class="ico" src="assets/bk-icon.png" alt="" style="padding:0;object-fit:cover">
-          <h4>Benim Kredim</h4>
-          <p><span data-lang="tr">Kredi borçlarınızın taksitlerini kendi kayıtlarınızla takip edin. Google Play’de yayında.</span><span data-lang="en">Track your loan installments with your own records. Live on Google Play.</span></p>
-          <a class="more grad" href="#benim-kredim"><span data-lang="tr">İncele →</span><span data-lang="en">Explore →</span></a>
-        </div>
-        <div class="proj reveal">
-          <img class="ico" src="assets/dm-icon.png" alt="" style="padding:0;object-fit:cover">
-          <h4>DayMosaic</h4>
-          <p><span data-lang="tr">Her gün tek satır ve bir duygu rengi; yılın renkli mozaiği. Google Play’de yayında.</span><span data-lang="en">One line and one feeling colour a day; your year as a mosaic. Live on Google Play.</span></p>
-          <a class="more grad" href="#daymosaic"><span data-lang="tr">İncele →</span><span data-lang="en">Explore →</span></a>
-        </div>
-        <div class="proj reveal">
-          <img class="ico" src="assets/ta-icon.png" alt="" style="padding:0;object-fit:cover">
-          <h4>Tint Alchemist</h4>
-          <p><span data-lang="tr">Damla damla boya karıştırıp hedef rengi yakaladığın bulmaca oyunu. Yakında.</span><span data-lang="en">A puzzle game: mix paint drop by drop to catch the target colour. Coming soon.</span></p>
-          <a class="more grad" href="#tint-alchemist"><span data-lang="tr">İncele →</span><span data-lang="en">Explore →</span></a>
-        </div>
-        <div class="proj soon reveal">
-          <div class="ico">🚀</div>
-          <h4><span data-lang="tr">Yakında</span><span data-lang="en">Coming soon</span></h4>
-          <p><span data-lang="tr">Fikir defterimiz dolu; sıradaki proje hazırlanıyor.</span><span data-lang="en">Our idea book is full; the next one is in the works.</span></p>
-          <div class="shimmer" style="width:70%"></div><div class="shimmer" style="width:45%"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Nasıl çalışıyoruz -->
-  <section>
-    <div class="wrap">
-      <div class="reveal">
-        <div class="kicker"><span data-lang="tr">Nasıl çalışıyoruz</span><span data-lang="en">How we work</span></div>
-        <h2><span data-lang="tr">Yeni fikirler, büyük özen</span><span data-lang="en">New ideas, big care</span></h2>
-      </div>
-      <div class="values">
-        <div class="value reveal"><div class="em">🎨</div><b><span data-lang="tr">Tasarım önce</span><span data-lang="en">Design first</span></b>
-          <span><span data-lang="tr">Renkli, akıcı ve kullanması keyifli arayüzler.</span><span data-lang="en">Colorful, fluid interfaces that are a joy to use.</span></span></div>
-        <div class="value reveal"><div class="em">🔒</div><b><span data-lang="tr">Gizliliğe saygı</span><span data-lang="en">Respect for privacy</span></b>
-          <span><span data-lang="tr">Yalnızca gereken veriyi topluyor, açıkça anlatıyoruz.</span><span data-lang="en">We collect only what’s needed and explain it clearly.</span></span></div>
-        <div class="value reveal"><div class="em">🌱</div><b><span data-lang="tr">Sürekli gelişim</span><span data-lang="en">Always improving</span></b>
-          <span><span data-lang="tr">Geri bildirimleri dinliyor, uygulamalarımızı her sürümde iyileştiriyoruz.</span><span data-lang="en">We listen to feedback and improve with every release.</span></span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- İletişim -->
-  <section id="iletisim">
-    <div class="wrap">
-      <div class="contact reveal">
-        <div class="kicker"><span data-lang="tr">İletişim</span><span data-lang="en">Contact</span></div>
-        <h2><span data-lang="tr">Bize yazın</span><span data-lang="en">Say hello</span></h2>
-        <p class="sub" style="margin:0 auto 18px"><span data-lang="tr">Soru, öneri ya da destek için:</span><span data-lang="en">Questions, ideas or support:</span></p>
-        <a class="mail grad" href="mailto:admin@flyscripts.com">admin@flyscripts.com</a>
+      <span class="label rv"><i></i><span data-lang="tr">İletişim</span><span data-lang="en">Contact</span></span>
+      <h2 class="rv" style="--d:.08s"><span data-lang="tr">Bir fikriniz <span class="grad">mi var?</span></span><span data-lang="en">Got an <span class="grad">idea?</span></span></h2>
+      <p class="rv" style="--d:.16s"><span data-lang="tr">Soru, öneri ya da destek için yazın; her e-postayı okuyoruz.</span><span data-lang="en">Questions, ideas or support; we read every email.</span></p>
+      <div class="mailrow rv" style="--d:.24s">
+        <a href="mailto:admin@flyscripts.com">admin@flyscripts.com</a>
+        <button class="copy" type="button" data-mail="admin@flyscripts.com"><svg class="ic"><use href="#i-copy"/></svg><span class="lbl"><span data-lang="tr">Kopyala</span><span data-lang="en">Copy</span></span></button>
       </div>
     </div>
   </section>
 </main>
 
-<div class="wrap">
-  <footer>
-    <span>© 2026 flyscripts app studios</span>
-    <span><a href="mailto:admin@flyscripts.com">admin@flyscripts.com</a></span>
-  </footer>
-</div>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <a class="logo" href="#"><img src="assets/flyscripts-mark.svg" alt=""><span class="wm"><b>flyscripts</b><small>app studios</small></span></a>
+        <p><span data-lang="tr">Gündelik hayatı kolaylaştıran, özenle tasarlanmış mobil uygulamalar.</span><span data-lang="en">Carefully crafted mobile apps that make everyday life easier.</span></p>
+      </div>
+      <div class="fcol">
+        <h5>Pati Karnem</h5>
+        <a href="patikarnem/"><span data-lang="tr">Uygulama sayfası</span><span data-lang="en">App page</span></a>
+        <a href="patikarnem/gizlilik.html"><span data-lang="tr">Gizlilik Politikası</span><span data-lang="en">Privacy Policy</span></a>
+        <a href="patikarnem/kosullar.html"><span data-lang="tr">Kullanım Koşulları</span><span data-lang="en">Terms of Use</span></a>
+        <a href="patikarnem/hesap-silme.html"><span data-lang="tr">Hesap ve veri silme</span><span data-lang="en">Account &amp; data deletion</span></a>
+      </div>
+      <div class="fcol">
+        <h5>Benim Kredim</h5>
+        <a href="benimkredim/"><span data-lang="tr">Uygulama sayfası</span><span data-lang="en">App page</span></a>
+        <a href="benimkredim/gizlilik.html"><span data-lang="tr">Gizlilik Politikası</span><span data-lang="en">Privacy Policy</span></a>
+        <a href="benimkredim/veri-silme.html"><span data-lang="tr">Veri silme</span><span data-lang="en">Data deletion</span></a>
+      </div>
+      <div class="fcol">
+        <h5>DayMosaic</h5>
+        <a href="daymosaic/"><span data-lang="tr">Uygulama sayfası</span><span data-lang="en">App page</span></a>
+        <a href="daymosaic/gizlilik.html"><span data-lang="tr">Gizlilik Politikası</span><span data-lang="en">Privacy Policy</span></a>
+      </div>
+      <div class="fcol">
+        <h5>Tint Alchemist</h5>
+        <a href="tintalchemist/"><span data-lang="tr">Uygulama sayfası</span><span data-lang="en">App page</span></a>
+        <a href="tintalchemist/gizlilik.html"><span data-lang="tr">Gizlilik Politikası</span><span data-lang="en">Privacy Policy</span></a>
+        <a href="tintalchemist/hesap-silme.html"><span data-lang="tr">Hesap ve veri silme</span><span data-lang="en">Account &amp; data deletion</span></a>
+      </div>
+    </div>
+    <div class="fbottom">
+      <span>© 2026 flyscripts app studios</span>
+      <a href="mailto:admin@flyscripts.com">admin@flyscripts.com</a>
+    </div>
+    <div class="mega" aria-hidden="true">flyscripts</div>
+  </div>
+</footer>
 
 <script>
-// Dil: ?lang=en, kayıtlı seçim ya da tarayıcı dili.
 (function () {
+  var body = document.body, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Dil: ?lang=en, kayıtlı seçim ya da tarayıcı dili.
   var q = new URLSearchParams(location.search).get('lang'), saved = null;
   try { saved = localStorage.getItem('fs-lang'); } catch (e) {}
   var lang = q === 'en' || q === 'tr' ? q : saved || ((navigator.language || 'tr').toLowerCase().startsWith('tr') ? 'tr' : 'en');
-  function set(l) {
-    document.body.classList.remove('tr', 'en'); document.body.classList.add(l); document.documentElement.lang = l;
+  function setLang(l) {
+    body.classList.remove('tr', 'en'); body.classList.add(l); document.documentElement.lang = l;
     document.querySelectorAll('.lang button').forEach(function (b) { b.classList.toggle('on', b.dataset.l === l); });
-    document.querySelectorAll('a[href^="patikarnem/"], a[href^="benimkredim/"], a[href^="daymosaic/"]').forEach(function (a) { a.href = a.getAttribute('href').split('?')[0] + (l === 'en' ? '?lang=en' : ''); });
+    document.querySelectorAll('a[href^="patikarnem/"], a[href^="benimkredim/"], a[href^="daymosaic/"], a[href^="tintalchemist/"]').forEach(function (a) {
+      a.href = a.getAttribute('href').split('?')[0] + (l === 'en' ? '?lang=en' : '');
+    });
     try { localStorage.setItem('fs-lang', l); } catch (e) {}
   }
-  document.querySelectorAll('.lang button').forEach(function (b) { b.onclick = function () { set(b.dataset.l); }; });
-  // Açılır menü: dokunmatik ekranlar ve klavye için tıklayınca aç/kapat, dışarı tıklayınca kapat
-  var dd = document.querySelector('.dd'), ddBtn = dd && dd.querySelector('.dd-btn');
-  if (dd) {
-    ddBtn.onclick = function (e) { e.stopPropagation(); var o = dd.classList.toggle('open'); ddBtn.setAttribute('aria-expanded', o); };
-    dd.querySelectorAll('.dd-menu a').forEach(function (a) { a.onclick = function () { dd.classList.remove('open'); ddBtn.setAttribute('aria-expanded', false); }; });
-    document.addEventListener('click', function () { dd.classList.remove('open'); ddBtn.setAttribute('aria-expanded', false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { dd.classList.remove('open'); ddBtn.setAttribute('aria-expanded', false); } });
+  document.querySelectorAll('.lang button').forEach(function (b) { b.onclick = function () { setLang(b.dataset.l); }; });
+  setLang(lang);
+
+  // Açılır menü
+  var dd = document.querySelector('.dd'), ddBtn = dd.querySelector('.dd-btn');
+  function closeDd() { dd.classList.remove('open'); ddBtn.setAttribute('aria-expanded', false); }
+  ddBtn.onclick = function (e) { e.stopPropagation(); ddBtn.setAttribute('aria-expanded', dd.classList.toggle('open')); };
+  document.addEventListener('click', closeDd);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDd(); });
+
+  // Üst çubuk ve ilerleme çizgisi
+  var top = document.querySelector('.top'), bar = document.querySelector('.progress'), ticking = false;
+  function onScroll() {
+    var y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    top.classList.toggle('scrolled', y > 20);
+    bar.style.transform = 'scaleX(' + (h > 0 ? y / h : 0) + ')';
+    ticking = false;
   }
-  set(lang);
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+
   // Kaydırınca belirme
-  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: .12 }) : null;
-  document.querySelectorAll('.reveal').forEach(function (el, i) {
-    el.style.transitionDelay = (i % 3) * 90 + 'ms';
-    if (io) io.observe(el); else el.classList.add('in');
+  var rvs = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: .1, rootMargin: '0px 0px -40px 0px' });
+    rvs.forEach(function (el) { io.observe(el); });
+  } else rvs.forEach(function (el) { el.classList.add('in'); });
+
+  // Uygulamalar: ekrandaki bölüme göre sahne değişir
+  var story = document.querySelector('.story'), chaps = document.querySelectorAll('.chap');
+  if ('IntersectionObserver' in window) {
+    var so = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        story.dataset.active = e.target.dataset.app;
+        chaps.forEach(function (c) { c.classList.toggle('on', c === e.target); });
+      });
+    }, { rootMargin: '-48% 0px -48% 0px' });
+    chaps.forEach(function (c) { so.observe(c); });
+  }
+  document.querySelectorAll('.snav button').forEach(function (b) {
+    b.onclick = function () { document.querySelector('.chap[data-app="' + b.dataset.go + '"]').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); };
+  });
+
+  // Kahraman: telefon yelpazesi fareyi hafifçe izler
+  var fan = document.querySelector('.fan-in'), hero = document.querySelector('.hero');
+  if (fan && !reduce && matchMedia('(hover: hover)').matches) {
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      fan.style.setProperty('--ry', (x * 10).toFixed(2) + 'deg'); fan.style.setProperty('--rx', (-y * 8).toFixed(2) + 'deg');
+    });
+    hero.addEventListener('pointerleave', function () { fan.style.setProperty('--ry', '0deg'); fan.style.setProperty('--rx', '0deg'); });
+  }
+
+  // Tasarım kutusu: DayMosaic renkleriyle yaşayan mozaik
+  var mos = document.querySelector('.mos'), pal = ['#F7B84B', '#F7818F', '#E987B4', '#93C97F', '#5CC6B5', '#9C93DB', '#7FA9E6', '#B887D1', '#D9705A'];
+  if (mos) {
+    var cells = [], n = 14 * 4;
+    for (var i = 0; i < n; i++) { var c = document.createElement('i'); if (Math.random() < .62) c.style.backgroundColor = pal[(Math.random() * pal.length) | 0]; mos.appendChild(c); cells.push(c); }
+    if (!reduce) setInterval(function () {
+      var c = cells[(Math.random() * n) | 0];
+      c.style.backgroundColor = Math.random() < .25 ? 'rgba(255,255,255,.06)' : pal[(Math.random() * pal.length) | 0];
+    }, 260);
+  }
+
+  // E-postayı kopyala
+  document.querySelectorAll('.copy').forEach(function (b) {
+    b.onclick = function () {
+      var done = function () {
+        var l = b.querySelector('.lbl'), old = l.innerHTML;
+        l.innerHTML = '<span data-lang="tr">Kopyalandı</span><span data-lang="en">Copied</span>';
+        setTimeout(function () { l.innerHTML = old; }, 1800);
+      };
+      if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.mail).then(done, function () { location.href = 'mailto:' + b.dataset.mail; });
+      else location.href = 'mailto:' + b.dataset.mail;
+    };
   });
 })();
 </script>
